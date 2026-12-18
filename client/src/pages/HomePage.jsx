@@ -7,11 +7,12 @@ import {
   ClipboardPlus,
   Droplet,
   HeartHandshake,
+  Lock,
   MapPin,
   Search,
   ShieldCheck,
 } from 'lucide-react';
-import heroIllustration from '../assets/hero-coordination.jpg';
+import heroHealthcarePhoto from '../assets/hero-healthcare.jpg';
 import OrganisationCard from '../components/OrganisationCard';
 import {
   Button,
@@ -31,48 +32,48 @@ const HOW_IT_WORKS_STEPS = [
     icon: ClipboardPlus,
     title: 'Create a blood request',
     description:
-      'Patients or requesters share essential coordination details such as blood group, units needed, hospital, city, locality, and deadline—while keeping personal names private from public browsing.',
+      'Patients or requesters enter blood group, units needed, hospital, city, locality, and deadline while personal names stay private from open browsing.',
   },
   {
     step: '02',
     icon: Search,
     title: 'Discover potential donors by blood group & locality',
     description:
-      'Search available voluntary donors using blood group, city, and locality filters without exposing donor contact numbers in search results.',
+      'Filter available voluntary donors by blood group, city, and neighbourhood without exposing donor phone numbers in search lists.',
   },
   {
     step: '03',
     icon: HeartHandshake,
     title: 'Coordinate with willing donors & organisations',
     description:
-      'Donors choose whether to express interest and share phone contact with the request owner, while admin-approved organisations provide local coordination points.',
+      'Donors respond when available and decide per request whether to share contact details, alongside admin-reviewed hospitals, NGOs, and blood banks.',
   },
 ];
 
 const PLATFORM_SERVICES = [
   {
     icon: Activity,
-    title: 'Emergency Blood Request Coordination',
+    title: 'Blood Request Coordination',
     description:
-      'Post structured requests with urgency levels (Standard, Urgent, Critical), track status updates, and receive interest responses from available donors.',
+      'Structured request tracking with urgency levels (Standard, Urgent, Critical), deadline visibility, and live response status updates.',
   },
   {
-    icon: Droplet,
-    title: 'Donor Availability Management',
-    description:
-      'Voluntary donors control their own profile, preferred coordination locality, availability toggle, and per-request contact sharing consent.',
-  },
-  {
-    icon: MapPin,
+    icon: Search,
     title: 'Locality-Based Donor Discovery',
     description:
-      'Case-insensitive city and partial locality filters help connect people nearby for faster coordination leads—subject to clinical screening.',
+      'Case-insensitive city and partial locality filters help surface nearby voluntary donors—always subject to authorised medical screening.',
   },
   {
     icon: Building2,
     title: 'Approved Organisation Directory',
     description:
-      'Browse hospitals, blood banks, and NGOs reviewed by platform administrators, with official contact details shown only when published with consent.',
+      'Search hospitals, blood banks, and NGOs reviewed by platform administrators before public listing, with verified location context.',
+  },
+  {
+    icon: Lock,
+    title: 'Privacy-Conscious Contact Sharing',
+    description:
+      'No public leakage of donor phone numbers or patient names. Contact information is shared strictly upon explicit user consent.',
   },
 ];
 
@@ -160,26 +161,28 @@ export default function HomePage() {
       : becomeDonorHref;
 
   return (
-    <div className="space-y-16 pb-4">
+    <div className="space-y-20 pb-6">
       {/* A. Hero Section */}
-      <section className="overflow-hidden rounded-2xl border border-[#B91C1C]/15 bg-[#FFF1F2]/65 px-6 py-10 sm:px-10 sm:py-12">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#B91C1C]/20 bg-white px-3.5 py-1 text-xs font-semibold text-[#B91C1C] shadow-xs">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              JeevanSetu Blood Coordination Platform
-            </span>
+      <section className="overflow-hidden rounded-3xl border border-gray-200/90 bg-white shadow-sm">
+        <div className="grid items-stretch lg:grid-cols-12">
+          <div className="flex flex-col justify-center space-y-6 p-7 sm:p-10 lg:col-span-6 lg:p-12">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#A6192E]/15 bg-[#FFF5F3] px-3.5 py-1.5 text-xs font-semibold text-[#A6192E]">
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>JeevanSetu Healthcare Coordination</span>
+            </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-[#1F2937] sm:text-4xl lg:text-5xl">
-              Connecting people.{' '}
-              <span className="text-[#B91C1C]">Supporting lives.</span>
-            </h1>
+            <div className="space-y-4">
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#202B35] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]">
+                Connecting people.{' '}
+                <span className="text-[#A6192E]">Supporting lives.</span>
+              </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-gray-700 sm:text-lg">
-              JeevanSetu helps patients, voluntary blood donors, hospitals, NGOs,
-              and blood banks coordinate through locality-based discovery and
-              consent-first privacy controls.
-            </p>
+              <p className="max-w-xl text-base leading-relaxed text-gray-600 sm:text-[1.0625rem]">
+                A structured blood donation and emergency coordination platform
+                bringing together patients, voluntary donors, hospitals, NGOs,
+                and blood banks through locality-based discovery.
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link to={requestBloodHref}>
@@ -195,69 +198,96 @@ export default function HomePage() {
                 </Button>
               </Link>
 
-              <Link to="/organisations">
-                <Button variant="outline" size="lg">
-                  Explore Organisations
-                </Button>
+              <Link
+                to="/organisations"
+                className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[#202B35] transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
+              >
+                Explore Organisations
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <p className="text-xs leading-relaxed text-gray-600">
-              Coordination platform only — blood compatibility, donor eligibility,
-              and availability must always be verified by an authorised blood
-              bank or qualified healthcare professional.
+            <div className="grid gap-3 border-t border-gray-100 pt-5 text-xs text-gray-600 sm:grid-cols-3">
+              <div className="flex items-center gap-2">
+                <Lock className="h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
+                <span>Consent-first contact sharing</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
+                <span>City &amp; locality filtering</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Droplet className="h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
+                <span>Verified directory listings</span>
+              </div>
+            </div>
+
+            <p className="text-[11px] leading-relaxed text-gray-500">
+              Coordination platform only — blood compatibility, donor medical
+              eligibility, and unit availability must always be verified by an
+              authorised blood bank or qualified clinician.
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#B91C1C]/15 bg-white p-2 shadow-sm">
-              <img
-                src={heroIllustration}
-                alt="Illustration showing a voluntary donor, a patient, and a hospital connected through blood donation coordination"
-                className="h-auto w-full rounded-xl object-cover"
-              />
+          <div className="relative min-h-[280px] bg-[#FFF5F3] lg:col-span-6 lg:min-h-[500px]">
+            <img
+              src={heroHealthcarePhoto}
+              alt="Healthcare coordinator speaking with a voluntary blood donor and family member inside a sunlit clinical reception area"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#202B35]/60 to-transparent lg:hidden" />
+            <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/25 bg-white/92 px-4 py-2.5 text-xs text-[#202B35] shadow-sm backdrop-blur-xs sm:left-6 sm:right-auto sm:max-w-sm">
+              <p className="font-semibold text-[#A6192E]">Human-first coordination</p>
+              <p className="mt-0.5 text-gray-600">
+                Built to support urgent requests with privacy and clear medical disclaimers.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* B. How It Works Section */}
-      <section aria-labelledby="how-it-works-heading" className="space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+      <section aria-labelledby="how-it-works-heading" className="space-y-8">
+        <div className="max-w-2xl space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#A6192E]">
             Coordination Workflow
-          </span>
+          </p>
           <h2
             id="how-it-works-heading"
-            className="text-2xl font-bold tracking-tight text-[#1F2937] sm:text-3xl"
+            className="text-2xl font-bold tracking-tight text-[#202B35] sm:text-3xl"
           >
             How JeevanSetu Works
           </h2>
           <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
-            A structured three-step flow built around locality discovery and
-            explicit user consent.
+            Three straightforward steps designed around locality discovery and
+            explicit donor consent.
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {HOW_IT_WORKS_STEPS.map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.step} className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#B91C1C]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+              <Card
+                key={item.step}
+                className="relative flex flex-col justify-between space-y-5 transition-colors hover:border-[#A6192E]/30"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF5F3] text-[#A6192E]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-bold tracking-widest text-[#A6192E]/70">
+                      STEP {item.step}
+                    </span>
                   </div>
-                  <span className="text-sm font-bold text-[#B91C1C]/60">
-                    Step {item.step}
-                  </span>
+                  <h3 className="text-lg font-bold text-[#202B35]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-gray-600">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="text-lg font-semibold text-[#1F2937]">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-gray-600">
-                  {item.description}
-                </p>
               </Card>
             );
           })}
@@ -265,20 +295,20 @@ export default function HomePage() {
       </section>
 
       {/* C. Platform Services Section */}
-      <section aria-labelledby="platform-services-heading" className="space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+      <section aria-labelledby="platform-services-heading" className="space-y-8">
+        <div className="max-w-2xl space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#A6192E]">
             Core Capabilities
-          </span>
+          </p>
           <h2
             id="platform-services-heading"
-            className="text-2xl font-bold tracking-tight text-[#1F2937] sm:text-3xl"
+            className="text-2xl font-bold tracking-tight text-[#202B35] sm:text-3xl"
           >
             Platform Services
           </h2>
           <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
-            Designed to keep patient details protected while helping communities
-            coordinate quickly.
+            Focused tools for patients, voluntary donors, and verified local
+            organisations without compromising personal privacy.
           </p>
         </div>
 
@@ -286,12 +316,15 @@ export default function HomePage() {
           {PLATFORM_SERVICES.map((service) => {
             const Icon = service.icon;
             return (
-              <Card key={service.title} className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#B91C1C]">
+              <Card
+                key={service.title}
+                className="flex items-start gap-4 transition-colors hover:border-[#A6192E]/30"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF5F3] text-[#A6192E]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1.5">
-                  <h3 className="text-base font-semibold text-[#1F2937]">
+                  <h3 className="text-base font-bold text-[#202B35]">
                     {service.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-gray-600">
@@ -307,23 +340,23 @@ export default function HomePage() {
       {/* D. Organisation Directory Preview */}
       <section
         aria-labelledby="organisation-preview-heading"
-        className="space-y-6"
+        className="space-y-8"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#A6192E]">
               Public Directory Preview
-            </span>
+            </p>
             <h2
               id="organisation-preview-heading"
-              className="text-2xl font-bold tracking-tight text-[#1F2937] sm:text-3xl"
+              className="text-2xl font-bold tracking-tight text-[#202B35] sm:text-3xl"
             >
               Approved Organisations
             </h2>
             <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
-              Hospitals, blood banks, and NGOs appear in the directory only after
-              administrator review. Approval confirms platform listing review
-              only—not medical accreditation.
+              Hospitals, blood banks, and NGOs appear here only after platform
+              administrator review. Approval confirms directory review only—not
+              medical accreditation.
             </p>
           </div>
 
@@ -350,7 +383,7 @@ export default function HomePage() {
             <EmptyState
               icon={Building2}
               title="No approved organisations listed yet"
-              description="Approved hospitals, NGOs, and blood banks will appear here once an administrator approves their directory listing."
+              description="Approved hospitals, NGOs, and blood banks will appear here once an administrator reviews and approves their listing."
               action={
                 <Link to="/organisations">
                   <Button variant="secondary">Explore Organisations</Button>
@@ -368,36 +401,46 @@ export default function HomePage() {
       </section>
 
       {/* E. Final Call to Action */}
-      <section className="rounded-2xl border border-[#B91C1C]/20 bg-[#FFF1F2] px-6 py-10 sm:px-10">
+      <section className="overflow-hidden rounded-3xl bg-[#A6192E] px-7 py-10 text-white shadow-sm sm:px-12 sm:py-12">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl font-bold text-[#1F2937]">
+          <div className="max-w-2xl space-y-2.5">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               Ready to coordinate with JeevanSetu?
             </h2>
-            <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
-              Register as a patient, voluntary donor, or organisation—or explore
-              approved organisations across your city without signing in.
+            <p className="text-sm leading-relaxed text-[#FFF5F3]/90 sm:text-base">
+              Register as a patient, voluntary donor, or healthcare organisation—or
+              explore approved listings in your city right away.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 shrink-0">
             {isAuthenticated && user ? (
               <Link to={getDashboardPathForRole(user.role)}>
-                <Button size="lg">
+                <Button
+                  size="lg"
+                  className="!bg-white !text-[#A6192E] hover:!bg-[#FFF5F3]"
+                >
                   Go to My Dashboard
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </Link>
             ) : (
               <Link to="/register">
-                <Button size="lg">
+                <Button
+                  size="lg"
+                  className="!bg-white !text-[#A6192E] hover:!bg-[#FFF5F3]"
+                >
                   Create Account
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </Link>
             )}
             <Link to="/organisations">
-              <Button variant="outline" size="lg">
+              <Button
+                variant="outline"
+                size="lg"
+                className="!border-white/40 !bg-transparent !text-white hover:!bg-white/10"
+              >
                 Explore Organisations
               </Button>
             </Link>

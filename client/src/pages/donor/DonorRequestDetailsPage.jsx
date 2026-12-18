@@ -225,7 +225,7 @@ export default function DonorRequestDetailsPage() {
       <div className="space-y-6">
         <Link
           to="/donor/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Find Blood Requests
@@ -242,7 +242,7 @@ export default function DonorRequestDetailsPage() {
       <div className="mx-auto max-w-2xl space-y-6 py-4">
         <Link
           to="/donor/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Find Blood Requests
@@ -269,7 +269,7 @@ export default function DonorRequestDetailsPage() {
       <div>
         <Link
           to="/donor/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Find Blood Requests
@@ -281,7 +281,7 @@ export default function DonorRequestDetailsPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-[#FFF1F2] px-3 py-1 text-base font-bold text-[#B91C1C]">
+              <span className="rounded-lg bg-[#FFF5F3] px-3 py-1 text-base font-bold text-[#A6192E]">
                 {request.bloodGroup}
               </span>
               <span
@@ -305,7 +305,7 @@ export default function DonorRequestDetailsPage() {
               )}
             </div>
 
-            <h1 className="text-2xl font-bold text-[#1F2937]">
+            <h1 className="text-2xl font-bold text-[#202B35]">
               {request.hospitalName}
             </h1>
             <p className="text-sm text-gray-600">
@@ -319,8 +319,8 @@ export default function DonorRequestDetailsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Hospital Location
             </p>
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1F2937]">
-              <MapPin className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#202B35]">
+              <MapPin className="h-4 w-4 text-[#A6192E]" aria-hidden="true" />
               {request.locality}, {request.city}
             </p>
           </div>
@@ -329,16 +329,16 @@ export default function DonorRequestDetailsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Required By
             </p>
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1F2937]">
-              <CalendarClock className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#202B35]">
+              <CalendarClock className="h-4 w-4 text-[#A6192E]" aria-hidden="true" />
               {formatDateTime(request.requiredBy)}
             </p>
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-3.5 text-xs text-[#1F2937]">
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3]/70 p-3.5 text-xs text-[#202B35]">
           <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]"
             aria-hidden="true"
           />
           <p>
@@ -350,8 +350,8 @@ export default function DonorRequestDetailsPage() {
       {/* Response & Consent Panel */}
       <Card className="space-y-5">
         <div className="flex items-center gap-2">
-          <HeartHandshake className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
-          <h2 className="text-lg font-semibold text-[#1F2937]">
+          <HeartHandshake className="h-5 w-5 text-[#A6192E]" aria-hidden="true" />
+          <h2 className="text-lg font-semibold text-[#202B35]">
             {existingResponse ? 'Your Response Status' : 'Express Interest to Coordinate'}
           </h2>
         </div>
@@ -385,7 +385,7 @@ export default function DonorRequestDetailsPage() {
                   </span>
                 </div>
                 {existingResponse.message && (
-                  <p className="text-sm text-[#1F2937]">
+                  <p className="text-sm text-[#202B35]">
                     Message: &ldquo;{existingResponse.message}&rdquo;
                   </p>
                 )}
@@ -444,15 +444,15 @@ export default function DonorRequestDetailsPage() {
                   <div
                     role="alertdialog"
                     aria-labelledby="withdraw-confirm-heading"
-                    className="space-y-3 rounded-xl border border-[#B91C1C]/30 bg-[#FFF1F2] p-4"
+                    className="space-y-3 rounded-xl border border-[#A6192E]/30 bg-[#FFF5F3] p-4"
                   >
                     <h3
                       id="withdraw-confirm-heading"
-                      className="text-sm font-semibold text-[#B91C1C]"
+                      className="text-sm font-semibold text-[#A6192E]"
                     >
                       Confirm Response Withdrawal
                     </h3>
-                    <p className="text-xs leading-relaxed text-[#1F2937]">
+                    <p className="text-xs leading-relaxed text-[#202B35]">
                       Withdrawing your response marks it as WITHDRAWN, immediately hides your phone number from the request owner, and cannot be undone for this request.
                     </p>
                     <div className="flex flex-wrap gap-2.5">
@@ -518,7 +518,7 @@ export default function DonorRequestDetailsPage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="donor-response-message"
-                  className="block text-sm font-medium text-[#1F2937]"
+                  className="block text-sm font-medium text-[#202B35]"
                 >
                   Optional Coordination Message
                 </label>
@@ -535,21 +535,21 @@ export default function DonorRequestDetailsPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isSubmittingResponse || !canRespond}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+                className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] placeholder:text-gray-400 focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
               />
             </div>
 
-            <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-[#FFF1F2]/50 p-4 text-sm text-[#1F2937]">
+            <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-[#FFF5F3]/50 p-4 text-sm text-[#202B35]">
               <input
                 type="checkbox"
                 name="shareContact"
                 checked={shareContact}
                 onChange={(e) => setShareContact(e.target.checked)}
                 disabled={isSubmittingResponse}
-                className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#B91C1C] focus:ring-[#B91C1C]"
+                className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#A6192E] focus:ring-[#A6192E]"
               />
               <span className="text-xs leading-relaxed text-gray-700">
-                <strong className="font-semibold text-[#1F2937]">
+                <strong className="font-semibold text-[#202B35]">
                   When selected, your phone number will be shared with the owner of this blood request.
                 </strong>
                 <br />

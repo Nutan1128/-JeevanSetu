@@ -27,7 +27,7 @@ export function getOrganisationTypeMeta(type) {
 export const ORG_STATUS_BADGE_MAP = Object.freeze({
   PENDING: 'border-amber-200 bg-amber-50 text-amber-800',
   APPROVED: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  REJECTED: 'border-[#DC2626]/30 bg-[#FFF1F2] text-[#B91C1C]',
+  REJECTED: 'border-[#D32F3A]/30 bg-[#FFF5F3] text-[#A6192E]',
 });
 
 export const ORG_STATUS_EXPLANATIONS = Object.freeze({

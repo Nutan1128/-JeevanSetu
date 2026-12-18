@@ -151,12 +151,12 @@ export default function CreateBloodRequestPage() {
         <div>
           <Link
             to="/patient/requests"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to My Requests
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-[#1F2937]">
+          <h1 className="mt-2 text-2xl font-bold text-[#202B35]">
             Create Blood Request
           </h1>
           <p className="mt-1 text-sm text-gray-600">
@@ -166,10 +166,10 @@ export default function CreateBloodRequestPage() {
       </div>
 
       {/* Privacy Notice */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2] p-4 text-xs leading-relaxed text-[#1F2937] sm:text-sm">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3] p-4 text-xs leading-relaxed text-[#202B35] sm:text-sm">
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
         <p>
-          <strong className="font-semibold text-[#B91C1C]">
+          <strong className="font-semibold text-[#A6192E]">
             Patient Privacy Protected:
           </strong>{' '}
           The patient&apos;s name and additional notes remain private to your account and authorised administrators. General donor browsing displays only blood group, units, hospital, city, locality, urgency, and deadline.
@@ -200,9 +200,9 @@ export default function CreateBloodRequestPage() {
             <div className="w-full space-y-1.5">
               <label
                 htmlFor="request-blood-group"
-                className="block text-sm font-medium text-[#1F2937]"
+                className="block text-sm font-medium text-[#202B35]"
               >
-                Blood Group <span className="text-[#DC2626]">*</span>
+                Blood Group <span className="text-[#D32F3A]">*</span>
               </label>
               <select
                 id="request-blood-group"
@@ -211,10 +211,10 @@ export default function CreateBloodRequestPage() {
                 onChange={(e) => updateField('bloodGroup', e.target.value)}
                 disabled={isSubmitting}
                 aria-invalid={Boolean(fieldErrors.bloodGroup)}
-                className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30 ${
+                className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#202B35] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30 ${
                   fieldErrors.bloodGroup
-                    ? 'border-[#DC2626]'
-                    : 'border-gray-300 focus:border-[#B91C1C]'
+                    ? 'border-[#D32F3A]'
+                    : 'border-gray-300 focus:border-[#A6192E]'
                 }`}
               >
                 <option value="">Select blood group</option>
@@ -225,7 +225,7 @@ export default function CreateBloodRequestPage() {
                 ))}
               </select>
               {fieldErrors.bloodGroup && (
-                <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                   {fieldErrors.bloodGroup}
                 </p>
               )}
@@ -250,9 +250,9 @@ export default function CreateBloodRequestPage() {
             <div className="w-full space-y-1.5">
               <label
                 htmlFor="request-urgency"
-                className="block text-sm font-medium text-[#1F2937]"
+                className="block text-sm font-medium text-[#202B35]"
               >
-                Urgency <span className="text-[#DC2626]">*</span>
+                Urgency <span className="text-[#D32F3A]">*</span>
               </label>
               <select
                 id="request-urgency"
@@ -260,7 +260,7 @@ export default function CreateBloodRequestPage() {
                 value={formData.urgency}
                 onChange={(e) => updateField('urgency', e.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+                className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
               >
                 {URGENCY_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -269,7 +269,7 @@ export default function CreateBloodRequestPage() {
                 ))}
               </select>
               {fieldErrors.urgency && (
-                <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                   {fieldErrors.urgency}
                 </p>
               )}
@@ -330,7 +330,7 @@ export default function CreateBloodRequestPage() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="request-additional-notes"
-                className="block text-sm font-medium text-[#1F2937]"
+                className="block text-sm font-medium text-[#202B35]"
               >
                 Additional Notes (Optional, Private)
               </label>
@@ -348,10 +348,10 @@ export default function CreateBloodRequestPage() {
               onChange={(e) => updateField('additionalNotes', e.target.value)}
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.additionalNotes)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] placeholder:text-gray-400 focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
             />
             {fieldErrors.additionalNotes && (
-              <p role="alert" className="text-xs font-medium text-[#DC2626]">
+              <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                 {fieldErrors.additionalNotes}
               </p>
             )}

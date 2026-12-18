@@ -235,12 +235,12 @@ export default function DonorProfilePage() {
       <div>
         <Link
           to="/donor/dashboard"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Donor Overview
         </Link>
-        <h1 className="mt-2 text-2xl font-bold text-[#1F2937]">
+        <h1 className="mt-2 text-2xl font-bold text-[#202B35]">
           {existingProfile ? 'My Donor Profile' : 'Create Donor Profile'}
         </h1>
         <p className="mt-1 text-sm text-gray-600">
@@ -265,7 +265,7 @@ export default function DonorProfilePage() {
             <Card highlight className="space-y-3">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-1">
-                  <h2 className="text-base font-semibold text-[#1F2937]">
+                  <h2 className="text-base font-semibold text-[#202B35]">
                     Quick Availability Toggle
                   </h2>
                   <p className="text-xs text-gray-700">
@@ -279,7 +279,7 @@ export default function DonorProfilePage() {
                   aria-checked={existingProfile.isAvailable}
                   onClick={handleQuickAvailabilityToggle}
                   disabled={isTogglingAvailability || isSubmitting}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-60 ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] disabled:cursor-not-allowed disabled:opacity-60 ${
                     existingProfile.isAvailable
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
                       : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
@@ -337,9 +337,9 @@ export default function DonorProfilePage() {
                 <div className="w-full space-y-1.5">
                   <label
                     htmlFor="donor-profile-blood-group"
-                    className="block text-sm font-medium text-[#1F2937]"
+                    className="block text-sm font-medium text-[#202B35]"
                   >
-                    Blood Group <span className="text-[#DC2626]">*</span>
+                    Blood Group <span className="text-[#D32F3A]">*</span>
                   </label>
                   <select
                     id="donor-profile-blood-group"
@@ -348,10 +348,10 @@ export default function DonorProfilePage() {
                     onChange={(e) => updateField('bloodGroup', e.target.value)}
                     disabled={isSubmitting}
                     aria-invalid={Boolean(fieldErrors.bloodGroup)}
-                    className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30 ${
+                    className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#202B35] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30 ${
                       fieldErrors.bloodGroup
-                        ? 'border-[#DC2626]'
-                        : 'border-gray-300 focus:border-[#B91C1C]'
+                        ? 'border-[#D32F3A]'
+                        : 'border-gray-300 focus:border-[#A6192E]'
                     }`}
                   >
                     <option value="">Select blood group</option>
@@ -362,7 +362,7 @@ export default function DonorProfilePage() {
                     ))}
                   </select>
                   {fieldErrors.bloodGroup && (
-                    <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                    <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                       {fieldErrors.bloodGroup}
                     </p>
                   )}
@@ -402,17 +402,17 @@ export default function DonorProfilePage() {
                 />
               </div>
 
-              <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 text-sm text-[#1F2937]">
+              <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 text-sm text-[#202B35]">
                 <input
                   type="checkbox"
                   name="isAvailable"
                   checked={formData.isAvailable}
                   onChange={(e) => updateField('isAvailable', e.target.checked)}
                   disabled={isSubmitting}
-                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#B91C1C] focus:ring-[#B91C1C]"
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#A6192E] focus:ring-[#A6192E]"
                 />
                 <span className="text-xs leading-relaxed text-gray-700">
-                  <strong className="font-semibold text-[#1F2937]">
+                  <strong className="font-semibold text-[#202B35]">
                     Mark my profile as Available for coordination
                   </strong>
                   <br />
@@ -424,7 +424,7 @@ export default function DonorProfilePage() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="donor-profile-notes"
-                    className="block text-sm font-medium text-[#1F2937]"
+                    className="block text-sm font-medium text-[#202B35]"
                   >
                     Availability Notes (Optional)
                   </label>
@@ -442,17 +442,17 @@ export default function DonorProfilePage() {
                   onChange={(e) => updateField('notes', e.target.value)}
                   disabled={isSubmitting}
                   aria-invalid={Boolean(fieldErrors.notes)}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] placeholder:text-gray-400 focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
                 />
                 {fieldErrors.notes && (
-                  <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                  <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                     {fieldErrors.notes}
                   </p>
                 )}
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/15 bg-[#FFF1F2]/60 p-3.5 text-xs text-gray-700">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/15 bg-[#FFF5F3]/60 p-3.5 text-xs text-gray-700">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
                 <p>
                   JeevanSetu does not infer or certify medical eligibility from your last donation date or profile fields. An authorised blood bank or healthcare professional must confirm eligibility prior to donation.
                 </p>

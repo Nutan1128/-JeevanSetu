@@ -17,25 +17,25 @@ export default function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-sm font-medium text-[#1F2937]"
+          className="block text-sm font-medium text-[#202B35]"
         >
           {label}
-          {required && <span className="ml-1 text-[#DC2626]" aria-hidden="true">*</span>}
+          {required && <span className="ml-1 text-[#D32F3A]" aria-hidden="true">*</span>}
         </label>
       )}
       <input
         id={inputId}
         required={required}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30 ${
+        className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202B35] placeholder:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#A6192E]/25 ${
           error
-            ? 'border-[#DC2626] focus:border-[#DC2626]'
-            : 'border-gray-300 focus:border-[#B91C1C]'
+            ? 'border-[#D32F3A] focus:border-[#D32F3A]'
+            : 'border-gray-300 focus:border-[#A6192E]'
         } disabled:bg-gray-50 disabled:text-gray-500 ${className}`}
         {...props}
       />
       {error && (
-        <p role="alert" className="text-xs font-medium text-[#DC2626]">
+        <p role="alert" className="text-xs font-medium text-[#D32F3A]">
           {error}
         </p>
       )}

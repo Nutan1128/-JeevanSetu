@@ -138,7 +138,7 @@ export default function FindDonorsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-bold text-[#202B35]">
             Find Potential Donors
           </h1>
           <p className="mt-1 text-sm text-gray-600">
@@ -163,7 +163,7 @@ export default function FindDonorsPage() {
           <div className="w-full space-y-1.5">
             <label
               htmlFor="donor-filter-blood-group"
-              className="block text-sm font-medium text-[#1F2937]"
+              className="block text-sm font-medium text-[#202B35]"
             >
               Blood Group
             </label>
@@ -177,7 +177,7 @@ export default function FindDonorsPage() {
                   bloodGroup: e.target.value,
                 }))
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
             >
               <option value="">All Blood Groups</option>
               {BLOOD_GROUPS.map((group) => (
@@ -231,9 +231,9 @@ export default function FindDonorsPage() {
       </Card>
 
       {/* Coordination Disclaimer */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-4 text-xs leading-relaxed text-[#1F2937] sm:text-sm">
+      <div className="flex items-start gap-3 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3]/70 p-4 text-xs leading-relaxed text-[#202B35] sm:text-sm">
         <ShieldAlert
-          className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C]"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[#A6192E]"
           aria-hidden="true"
         />
         <p>
@@ -277,11 +277,11 @@ export default function FindDonorsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
             <p>
               Showing{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {matches.length}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {pagination.total}
               </span>{' '}
               potential donor match{pagination.total === 1 ? '' : 'es'}
@@ -295,7 +295,7 @@ export default function FindDonorsPage() {
             {matches.map((donor) => (
               <Card key={donor.donorId} className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-lg bg-[#FFF1F2] px-3 py-1 text-base font-bold text-[#B91C1C]">
+                  <span className="rounded-lg bg-[#FFF5F3] px-3 py-1 text-base font-bold text-[#A6192E]">
                     {donor.bloodGroup}
                   </span>
                   {donor.isAvailable && (
@@ -308,7 +308,7 @@ export default function FindDonorsPage() {
 
                 <div className="space-y-1 text-sm text-gray-700">
                   <p className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
                     <span>
                       {[donor.preferredLocality, donor.preferredCity]
                         .filter(Boolean)
@@ -338,7 +338,7 @@ export default function FindDonorsPage() {
                 Previous
               </Button>
 
-              <span className="text-sm font-medium text-[#1F2937]">
+              <span className="text-sm font-medium text-[#202B35]">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
 

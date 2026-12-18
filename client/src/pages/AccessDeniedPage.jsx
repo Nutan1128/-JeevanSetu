@@ -10,14 +10,14 @@ export default function AccessDeniedPage({ requiredRoles = [] }) {
 
   return (
     <div className="mx-auto max-w-lg py-10">
-      <Card className="space-y-4 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1F2] text-[#B91C1C]">
+      <Card className="space-y-4 text-center sm:p-8">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF5F3] text-[#A6192E]">
           <ShieldX className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h1 className="text-2xl font-bold text-[#1F2937]">Access Denied</h1>
+        <h1 className="text-2xl font-extrabold text-[#202B35]">Access Denied</h1>
         <p className="text-sm leading-relaxed text-gray-600">
           Your current account role (
-          <strong className="font-semibold text-[#1F2937]">
+          <strong className="font-semibold text-[#202B35]">
             {user?.role || 'Unknown'}
           </strong>
           ) does not have permission to open this workspace

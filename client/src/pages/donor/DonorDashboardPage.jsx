@@ -135,10 +135,10 @@ export default function DonorDashboardPage() {
       {/* Welcome Banner */}
       <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-[#B91C1C] px-3 py-0.5 text-xs font-semibold text-white">
+          <span className="inline-block rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
             Blood Donor Workspace
           </span>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35]">
             Welcome back, {user?.name || 'Donor'}
           </h1>
           <p className="text-sm text-gray-700">
@@ -176,9 +176,9 @@ export default function DonorDashboardPage() {
         <>
           {/* Donor Profile & Availability Summary */}
           {!profile ? (
-            <Card className="space-y-4 border-[#B91C1C]/25 bg-[#FFF1F2]/50">
+            <Card className="space-y-4 border-[#A6192E]/25 bg-[#FFF5F3]/50">
               <div className="space-y-1.5">
-                <h2 className="text-lg font-semibold text-[#1F2937]">
+                <h2 className="text-lg font-semibold text-[#202B35]">
                   Complete Your Donor Profile
                 </h2>
                 <p className="text-sm text-gray-700">
@@ -198,7 +198,7 @@ export default function DonorDashboardPage() {
             <Card className="space-y-4">
               <div className="flex flex-col justify-between gap-4 border-b border-gray-100 pb-4 sm:flex-row sm:items-center">
                 <div className="space-y-1">
-                  <h2 className="text-lg font-semibold text-[#1F2937]">
+                  <h2 className="text-lg font-semibold text-[#202B35]">
                     My Donor Profile Summary
                   </h2>
                   <p className="text-xs text-gray-600">
@@ -213,7 +213,7 @@ export default function DonorDashboardPage() {
                     aria-checked={profile.isAvailable}
                     onClick={handleToggleAvailability}
                     disabled={isTogglingAvailability}
-                    className={`inline-flex items-center gap-2.5 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`inline-flex items-center gap-2.5 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] disabled:cursor-not-allowed disabled:opacity-60 ${
                       profile.isAvailable
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
                         : 'border-gray-300 bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -259,7 +259,7 @@ export default function DonorDashboardPage() {
                   <dt className="text-xs font-medium text-gray-500">
                     Reported Blood Group
                   </dt>
-                  <dd className="mt-1 text-xl font-bold text-[#B91C1C]">
+                  <dd className="mt-1 text-xl font-bold text-[#A6192E]">
                     {profile.bloodGroup}
                   </dd>
                 </div>
@@ -268,7 +268,7 @@ export default function DonorDashboardPage() {
                   <dt className="text-xs font-medium text-gray-500">
                     Availability Status
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#1F2937]">
+                  <dd className="mt-1 text-sm font-semibold text-[#202B35]">
                     {profile.isAvailable ? 'Available' : 'Unavailable'}
                   </dd>
                 </div>
@@ -277,7 +277,7 @@ export default function DonorDashboardPage() {
                   <dt className="text-xs font-medium text-gray-500">
                     Preferred Location
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#1F2937]">
+                  <dd className="mt-1 text-sm font-semibold text-[#202B35]">
                     {[profile.preferredLocality, profile.preferredCity]
                       .filter(Boolean)
                       .join(', ') || 'Not specified'}
@@ -288,14 +288,14 @@ export default function DonorDashboardPage() {
                   <dt className="text-xs font-medium text-gray-500">
                     Total Responses Submitted
                   </dt>
-                  <dd className="mt-1 text-xl font-bold text-[#1F2937]">
+                  <dd className="mt-1 text-xl font-bold text-[#202B35]">
                     {totalResponses}
                   </dd>
                 </div>
               </dl>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/15 bg-[#FFF1F2]/60 p-3 text-xs text-gray-700">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/15 bg-[#FFF5F3]/60 p-3 text-xs text-gray-700">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]" aria-hidden="true" />
                 <span>
                   Availability and blood group are self-reported coordination settings only and do not confirm medical eligibility or compatibility.
                 </span>
@@ -307,9 +307,9 @@ export default function DonorDashboardPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Card className="flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-[#B91C1C]">
+                <div className="flex items-center gap-2 text-[#A6192E]">
                   <Search className="h-5 w-5" aria-hidden="true" />
-                  <h2 className="text-base font-semibold text-[#1F2937]">
+                  <h2 className="text-base font-semibold text-[#202B35]">
                     Browse Open Blood Requests
                   </h2>
                 </div>
@@ -329,9 +329,9 @@ export default function DonorDashboardPage() {
 
             <Card className="flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-[#B91C1C]">
+                <div className="flex items-center gap-2 text-[#A6192E]">
                   <Building2 className="h-5 w-5" aria-hidden="true" />
-                  <h2 className="text-base font-semibold text-[#1F2937]">
+                  <h2 className="text-base font-semibold text-[#202B35]">
                     Approved Organisation Directory
                   </h2>
                 </div>
@@ -354,14 +354,14 @@ export default function DonorDashboardPage() {
           <Card className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <HeartHandshake className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
-                <h2 className="text-lg font-semibold text-[#1F2937]">
+                <HeartHandshake className="h-5 w-5 text-[#A6192E]" aria-hidden="true" />
+                <h2 className="text-lg font-semibold text-[#202B35]">
                   My Recent Responses
                 </h2>
               </div>
               <Link
                 to="/donor/responses"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#B91C1C] hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#A6192E] hover:underline"
               >
                 Manage all responses
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -392,11 +392,11 @@ export default function DonorDashboardPage() {
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           {req && (
-                            <span className="rounded-md bg-[#FFF1F2] px-2.5 py-0.5 text-xs font-bold text-[#B91C1C]">
+                            <span className="rounded-md bg-[#FFF5F3] px-2.5 py-0.5 text-xs font-bold text-[#A6192E]">
                               {req.bloodGroup}
                             </span>
                           )}
-                          <span className="text-sm font-semibold text-[#1F2937]">
+                          <span className="text-sm font-semibold text-[#202B35]">
                             {req
                               ? `${req.hospitalName} (${req.unitsRequired} unit${
                                   req.unitsRequired === 1 ? '' : 's'
@@ -429,7 +429,7 @@ export default function DonorDashboardPage() {
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600">
                           {req && (
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                              <MapPin className="h-3.5 w-3.5 text-[#A6192E]" aria-hidden="true" />
                               {req.locality}, {req.city}
                             </span>
                           )}

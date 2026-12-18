@@ -163,7 +163,7 @@ export default function RequestDetailsPage() {
       <div className="space-y-6">
         <Link
           to="/patient/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to My Requests
@@ -180,7 +180,7 @@ export default function RequestDetailsPage() {
       <div className="mx-auto max-w-2xl space-y-6 py-4">
         <Link
           to="/patient/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to My Requests
@@ -203,7 +203,7 @@ export default function RequestDetailsPage() {
       <div>
         <Link
           to="/patient/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to My Requests
@@ -225,7 +225,7 @@ export default function RequestDetailsPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-[#FFF1F2] px-3 py-1 text-sm font-bold text-[#B91C1C]">
+              <span className="rounded-lg bg-[#FFF5F3] px-3 py-1 text-sm font-bold text-[#A6192E]">
                 {request.bloodGroup}
               </span>
               <span
@@ -249,7 +249,7 @@ export default function RequestDetailsPage() {
               )}
             </div>
 
-            <h1 className="text-2xl font-bold text-[#1F2937]">
+            <h1 className="text-2xl font-bold text-[#202B35]">
               Request for {request.patientName}
             </h1>
             <p className="text-sm text-gray-600">
@@ -263,8 +263,8 @@ export default function RequestDetailsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Hospital &amp; Location
             </p>
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1F2937]">
-              <MapPin className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#202B35]">
+              <MapPin className="h-4 w-4 text-[#A6192E]" aria-hidden="true" />
               {request.hospitalName}
             </p>
             <p className="text-sm text-gray-600">
@@ -276,8 +276,8 @@ export default function RequestDetailsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Required By
             </p>
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1F2937]">
-              <CalendarClock className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#202B35]">
+              <CalendarClock className="h-4 w-4 text-[#A6192E]" aria-hidden="true" />
               {formatDateTime(request.requiredBy)}
             </p>
             {expired && (
@@ -292,14 +292,14 @@ export default function RequestDetailsPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
             Additional Notes (Private to You &amp; Admins)
           </p>
-          <p className="rounded-xl border border-gray-200 bg-white p-3.5 text-sm text-[#1F2937]">
+          <p className="rounded-xl border border-gray-200 bg-white p-3.5 text-sm text-[#202B35]">
             {request.additionalNotes || 'No additional notes provided.'}
           </p>
         </div>
 
         {/* Status Management */}
         <div className="space-y-3 border-t border-gray-100 pt-4">
-          <h2 className="text-sm font-semibold text-[#1F2937]">
+          <h2 className="text-sm font-semibold text-[#202B35]">
             Request Status Management
           </h2>
 
@@ -340,15 +340,15 @@ export default function RequestDetailsPage() {
                 <div
                   role="alertdialog"
                   aria-labelledby="status-confirm-heading"
-                  className="rounded-xl border border-[#B91C1C]/30 bg-[#FFF1F2] p-4 space-y-3"
+                  className="rounded-xl border border-[#A6192E]/30 bg-[#FFF5F3] p-4 space-y-3"
                 >
                   <h3
                     id="status-confirm-heading"
-                    className="text-sm font-semibold text-[#B91C1C]"
+                    className="text-sm font-semibold text-[#A6192E]"
                   >
                     Confirm Status Change to {pendingStatusAction}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#1F2937]">
+                  <p className="text-xs leading-relaxed text-[#202B35]">
                     Once marked as <strong>{pendingStatusAction}</strong>, this blood request is closed and cannot be reopened to PENDING. Are you sure you want to continue?
                   </p>
                   <div className="flex flex-wrap gap-2.5">
@@ -384,7 +384,7 @@ export default function RequestDetailsPage() {
           ) : (
             <p className="text-sm text-gray-600">
               This request is closed with status{' '}
-              <strong className="font-semibold text-[#1F2937]">
+              <strong className="font-semibold text-[#202B35]">
                 {request.status}
               </strong>{' '}
               and can no longer be modified or reopened.
@@ -398,8 +398,8 @@ export default function RequestDetailsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
-              <h2 className="text-lg font-semibold text-[#1F2937]">
+              <Users className="h-5 w-5 text-[#A6192E]" aria-hidden="true" />
+              <h2 className="text-lg font-semibold text-[#202B35]">
                 Donor Responses ({responses.length})
               </h2>
             </div>
@@ -450,11 +450,11 @@ export default function RequestDetailsPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#1F2937]">
+                      <span className="font-semibold text-[#202B35]">
                         {resp.donor?.name || 'Donor'}
                       </span>
                       {resp.donor?.bloodGroup && (
-                        <span className="rounded bg-[#FFF1F2] px-2 py-0.5 text-xs font-bold text-[#B91C1C]">
+                        <span className="rounded bg-[#FFF5F3] px-2 py-0.5 text-xs font-bold text-[#A6192E]">
                           {resp.donor.bloodGroup}
                         </span>
                       )}
@@ -471,7 +471,7 @@ export default function RequestDetailsPage() {
 
                   {(resp.donor?.preferredLocality || resp.donor?.preferredCity) && (
                     <p className="inline-flex items-center gap-1.5 text-xs text-gray-600">
-                      <MapPin className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 text-[#A6192E]" aria-hidden="true" />
                       {[resp.donor.preferredLocality, resp.donor.preferredCity]
                         .filter(Boolean)
                         .join(', ')}
@@ -515,9 +515,9 @@ export default function RequestDetailsPage() {
           </div>
         )}
 
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-3.5 text-xs text-[#1F2937]">
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3]/70 p-3.5 text-xs text-[#202B35]">
           <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]"
             aria-hidden="true"
           />
           <p>{disclaimer}</p>

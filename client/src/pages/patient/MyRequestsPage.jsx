@@ -93,7 +93,7 @@ export default function MyRequestsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-bold text-[#202B35]">
             My Blood Requests
           </h1>
           <p className="mt-1 text-sm text-gray-600">
@@ -137,11 +137,11 @@ export default function MyRequestsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
             <p>
               Showing{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {requests.length}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {pagination.total}
               </span>{' '}
               request{pagination.total === 1 ? '' : 's'}
@@ -161,10 +161,10 @@ export default function MyRequestsPage() {
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-[#FFF1F2] px-3 py-1 text-sm font-bold text-[#B91C1C]">
+                      <span className="rounded-lg bg-[#FFF5F3] px-3 py-1 text-sm font-bold text-[#A6192E]">
                         {reqItem.bloodGroup}
                       </span>
-                      <span className="text-base font-semibold text-[#1F2937]">
+                      <span className="text-base font-semibold text-[#202B35]">
                         {reqItem.patientName}
                       </span>
                       <span className="text-sm text-gray-600">
@@ -194,7 +194,7 @@ export default function MyRequestsPage() {
 
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-gray-600">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
+                        <MapPin className="h-4 w-4 text-[#A6192E]" aria-hidden="true" />
                         {reqItem.hospitalName} — {reqItem.locality}, {reqItem.city}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
@@ -230,7 +230,7 @@ export default function MyRequestsPage() {
                 Previous
               </Button>
 
-              <span className="text-sm font-medium text-[#1F2937]">
+              <span className="text-sm font-medium text-[#202B35]">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
 

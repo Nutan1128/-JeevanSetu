@@ -91,12 +91,12 @@ export default function VerificationStatusPage() {
         <div>
           <Link
             to="/organisation/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Organisation Overview
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-[#1F2937]">
+          <h1 className="mt-2 text-2xl font-bold text-[#202B35]">
             Verification Status
           </h1>
           <p className="mt-1 text-sm text-gray-600">
@@ -130,7 +130,7 @@ export default function VerificationStatusPage() {
         />
       ) : !organisation ? (
         <Card className="space-y-4">
-          <h2 className="text-lg font-semibold text-[#1F2937]">
+          <h2 className="text-lg font-semibold text-[#202B35]">
             No Organisation Profile Submitted Yet
           </h2>
           <p className="text-sm text-gray-600">
@@ -160,7 +160,7 @@ export default function VerificationStatusPage() {
                     {status}
                   </span>
                 </div>
-                <h2 className="text-xl font-bold text-[#1F2937]">
+                <h2 className="text-xl font-bold text-[#202B35]">
                   {statusInfo?.title || status}
                 </h2>
                 <p className="text-sm leading-relaxed text-gray-700">
@@ -174,11 +174,11 @@ export default function VerificationStatusPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Public Directory Visibility
                 </p>
-                <p className="text-sm font-medium text-[#1F2937]">
+                <p className="text-sm font-medium text-[#202B35]">
                   {statusInfo?.directoryVisibility}
                 </p>
                 {status === 'APPROVED' && !user?.isActive && (
-                  <p className="text-xs font-semibold text-[#B91C1C]">
+                  <p className="text-xs font-semibold text-[#A6192E]">
                     Note: Your user account is currently inactive, so public directory visibility is paused.
                   </p>
                 )}
@@ -194,9 +194,9 @@ export default function VerificationStatusPage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-4 text-xs leading-relaxed text-[#1F2937]">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3]/70 p-4 text-xs leading-relaxed text-[#202B35]">
               <ShieldAlert
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]"
                 aria-hidden="true"
               />
               <p>
@@ -207,7 +207,7 @@ export default function VerificationStatusPage() {
 
           <Card className="space-y-4">
             <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-[#1F2937]">
+              <h2 className="text-lg font-semibold text-[#202B35]">
                 Directory Listing Preview
               </h2>
               <p className="text-xs text-gray-600">

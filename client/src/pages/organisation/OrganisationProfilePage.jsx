@@ -284,13 +284,13 @@ export default function OrganisationProfilePage() {
         <div>
           <Link
             to="/organisation/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B91C1C] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A6192E] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Organisation Overview
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-[#1F2937]">
+            <h1 className="text-2xl font-bold text-[#202B35]">
               {existingProfile ? 'My Organisation Profile' : 'Create Organisation Profile'}
             </h1>
             {existingProfile && (
@@ -326,7 +326,7 @@ export default function OrganisationProfilePage() {
             <Card highlight className="space-y-3">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-1">
-                  <h2 className="text-base font-semibold text-[#1F2937]">
+                  <h2 className="text-base font-semibold text-[#202B35]">
                     Contact Publication Preference
                   </h2>
                   <p className="text-xs leading-relaxed text-gray-700">
@@ -340,7 +340,7 @@ export default function OrganisationProfilePage() {
                   aria-checked={Boolean(existingProfile.publishContact)}
                   onClick={handleToggleConsent}
                   disabled={isTogglingConsent || isSubmitting}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-60 ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] disabled:cursor-not-allowed disabled:opacity-60 ${
                     existingProfile.publishContact
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
                       : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
@@ -412,9 +412,9 @@ export default function OrganisationProfilePage() {
                 <div className="w-full space-y-1.5">
                   <label
                     htmlFor="org-profile-type"
-                    className="block text-sm font-medium text-[#1F2937]"
+                    className="block text-sm font-medium text-[#202B35]"
                   >
-                    Organisation Type <span className="text-[#DC2626]">*</span>
+                    Organisation Type <span className="text-[#D32F3A]">*</span>
                   </label>
                   <select
                     id="org-profile-type"
@@ -424,7 +424,7 @@ export default function OrganisationProfilePage() {
                       updateField('organisationType', e.target.value)
                     }
                     disabled={isSubmitting}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
                   >
                     {ORGANISATION_TYPES.map((typeOption) => (
                       <option key={typeOption.value} value={typeOption.value}>
@@ -433,7 +433,7 @@ export default function OrganisationProfilePage() {
                     ))}
                   </select>
                   {fieldErrors.organisationType && (
-                    <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                    <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                       {fieldErrors.organisationType}
                     </p>
                   )}
@@ -480,7 +480,7 @@ export default function OrganisationProfilePage() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="org-profile-description"
-                    className="block text-sm font-medium text-[#1F2937]"
+                    className="block text-sm font-medium text-[#202B35]"
                   >
                     Description (Optional)
                   </label>
@@ -498,10 +498,10 @@ export default function OrganisationProfilePage() {
                   onChange={(e) => updateField('description', e.target.value)}
                   disabled={isSubmitting}
                   aria-invalid={Boolean(fieldErrors.description)}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] placeholder:text-gray-400 focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/30"
                 />
                 {fieldErrors.description && (
-                  <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                  <p role="alert" className="text-xs font-medium text-[#D32F3A]">
                     {fieldErrors.description}
                   </p>
                 )}
@@ -530,7 +530,7 @@ export default function OrganisationProfilePage() {
                 />
               </div>
 
-              <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-[#FFF1F2]/50 p-4 text-sm text-[#1F2937]">
+              <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-[#FFF5F3]/50 p-4 text-sm text-[#202B35]">
                 <input
                   type="checkbox"
                   name="publishContact"
@@ -539,10 +539,10 @@ export default function OrganisationProfilePage() {
                     updateField('publishContact', e.target.checked)
                   }
                   disabled={isSubmitting}
-                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#B91C1C] focus:ring-[#B91C1C]"
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#A6192E] focus:ring-[#A6192E]"
                 />
                 <span className="text-xs leading-relaxed text-gray-700">
-                  <strong className="font-semibold text-[#1F2937]">
+                  <strong className="font-semibold text-[#202B35]">
                     When enabled, your official contact email and phone may appear in the public directory once your organisation is approved.
                   </strong>
                   <br />
@@ -572,15 +572,15 @@ export default function OrganisationProfilePage() {
                 <div
                   role="alertdialog"
                   aria-labelledby="reverify-confirm-heading"
-                  className="space-y-3 rounded-xl border border-[#B91C1C]/30 bg-[#FFF1F2] p-4"
+                  className="space-y-3 rounded-xl border border-[#A6192E]/30 bg-[#FFF5F3] p-4"
                 >
                   <h2
                     id="reverify-confirm-heading"
-                    className="text-sm font-semibold text-[#B91C1C]"
+                    className="text-sm font-semibold text-[#A6192E]"
                   >
                     Confirm Changes That Reset Verification to PENDING
                   </h2>
-                  <p className="text-xs leading-relaxed text-[#1F2937]">
+                  <p className="text-xs leading-relaxed text-[#202B35]">
                     Saving these identity or location updates will return your approved organisation to PENDING review. Do you want to proceed?
                   </p>
                   <div className="flex flex-wrap gap-2.5">

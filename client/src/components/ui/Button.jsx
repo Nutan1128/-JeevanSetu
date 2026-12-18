@@ -8,21 +8,21 @@ export default function Button({
   ...props
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
+    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
 
   const variantClasses = {
-    primary: 'bg-[#B91C1C] text-white hover:bg-[#991B1B] shadow-xs',
+    primary: 'bg-[#A6192E] text-white hover:bg-[#8B1325] shadow-xs',
     secondary:
-      'border border-[#B91C1C]/30 bg-[#FFF1F2] text-[#B91C1C] hover:bg-[#FFE4E6]',
+      'border border-[#A6192E]/25 bg-[#FFF5F3] text-[#A6192E] hover:bg-[#FFE6E1] hover:border-[#A6192E]/40',
     outline:
-      'border border-gray-300 bg-white text-[#1F2937] hover:bg-gray-50',
-    ghost: 'bg-transparent text-[#1F2937] hover:bg-[#FFF1F2] hover:text-[#B91C1C]',
+      'border border-gray-300 bg-white text-[#202B35] hover:border-gray-400 hover:bg-gray-50',
+    ghost: 'bg-transparent text-[#202B35] hover:bg-[#FFF5F3] hover:text-[#A6192E]',
   };
 
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2.5 text-sm',
-    lg: 'px-6 py-3 text-base',
+    sm: 'px-3.5 py-2 text-xs sm:text-sm',
+    md: 'px-4.5 py-2.5 text-sm',
+    lg: 'px-6 py-3 text-sm sm:text-base',
   };
 
   return (

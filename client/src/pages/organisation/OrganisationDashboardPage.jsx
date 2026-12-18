@@ -84,10 +84,10 @@ export default function OrganisationDashboardPage() {
       {/* Welcome Banner */}
       <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-[#B91C1C] px-3 py-0.5 text-xs font-semibold text-white">
+          <span className="inline-block rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
             Organisation Workspace
           </span>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35]">
             Welcome back, {user?.name || 'Organisation Representative'}
           </h1>
           <p className="text-sm text-gray-700">
@@ -122,9 +122,9 @@ export default function OrganisationDashboardPage() {
           onRetry={handleRetry}
         />
       ) : !organisation ? (
-        <Card className="space-y-4 border-[#B91C1C]/25 bg-[#FFF1F2]/50">
+        <Card className="space-y-4 border-[#A6192E]/25 bg-[#FFF5F3]/50">
           <div className="space-y-1.5">
-            <h2 className="text-lg font-semibold text-[#1F2937]">
+            <h2 className="text-lg font-semibold text-[#202B35]">
               Create Your Organisation Profile
             </h2>
             <p className="text-sm text-gray-700">
@@ -147,7 +147,7 @@ export default function OrganisationDashboardPage() {
             <div className="flex flex-col justify-between gap-4 border-b border-gray-100 pb-4 sm:flex-row sm:items-center">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-bold text-[#1F2937]">
+                  <h2 className="text-xl font-bold text-[#202B35]">
                     {organisation.organisationName}
                   </h2>
                   <span
@@ -183,7 +183,7 @@ export default function OrganisationDashboardPage() {
                 <dt className="text-xs font-medium text-gray-500">
                   Organisation Type
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#1F2937]">
+                <dd className="mt-1 text-sm font-semibold text-[#202B35]">
                   {typeMeta?.label}
                 </dd>
               </div>
@@ -192,7 +192,7 @@ export default function OrganisationDashboardPage() {
                 <dt className="text-xs font-medium text-gray-500">
                   City &amp; Locality
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#1F2937]">
+                <dd className="mt-1 text-sm font-semibold text-[#202B35]">
                   {organisation.locality}, {organisation.city}
                 </dd>
               </div>
@@ -201,7 +201,7 @@ export default function OrganisationDashboardPage() {
                 <dt className="text-xs font-medium text-gray-500">
                   Verification Status
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#1F2937]">
+                <dd className="mt-1 text-sm font-semibold text-[#202B35]">
                   {organisation.verificationStatus}
                 </dd>
               </div>
@@ -210,7 +210,7 @@ export default function OrganisationDashboardPage() {
                 <dt className="text-xs font-medium text-gray-500">
                   Contact Publication
                 </dt>
-                <dd className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#1F2937]">
+                <dd className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#202B35]">
                   {organisation.publishContact ? (
                     <>
                       <Mail className="h-4 w-4 text-emerald-700" aria-hidden="true" />
@@ -227,13 +227,13 @@ export default function OrganisationDashboardPage() {
             </dl>
 
             {statusInfo && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#B91C1C]/15 bg-[#FFF1F2]/60 p-3.5 text-xs leading-relaxed text-[#1F2937]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#A6192E]/15 bg-[#FFF5F3]/60 p-3.5 text-xs leading-relaxed text-[#202B35]">
                 <ShieldAlert
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#A6192E]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-semibold text-[#B91C1C]">
+                  <p className="font-semibold text-[#A6192E]">
                     {statusInfo.title}
                   </p>
                   <p className="mt-0.5 text-gray-700">
@@ -248,7 +248,7 @@ export default function OrganisationDashboardPage() {
           <Card className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
-                <h2 className="text-lg font-semibold text-[#1F2937]">
+                <h2 className="text-lg font-semibold text-[#202B35]">
                   Private Directory Listing Preview
                 </h2>
                 <p className="text-xs text-gray-600">
@@ -280,9 +280,9 @@ export default function OrganisationDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[#B91C1C]">
+            <div className="flex items-center gap-2 text-[#A6192E]">
               <Search className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-[#1F2937]">
+              <h2 className="text-base font-semibold text-[#202B35]">
                 Browse Blood Requests
               </h2>
             </div>
@@ -302,9 +302,9 @@ export default function OrganisationDashboardPage() {
 
         <Card className="flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[#B91C1C]">
+            <div className="flex items-center gap-2 text-[#A6192E]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-[#1F2937]">
+              <h2 className="text-base font-semibold text-[#202B35]">
                 Verification &amp; Review Workflow
               </h2>
             </div>

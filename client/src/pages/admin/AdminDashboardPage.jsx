@@ -98,7 +98,7 @@ export default function AdminDashboardPage() {
       value: counts.total,
       icon: Building2,
       to: '/admin/organisations',
-      accentClass: 'bg-gray-100 text-[#1F2937]',
+      accentClass: 'bg-gray-100 text-[#202B35]',
     },
     {
       label: 'Pending Reviews',
@@ -119,7 +119,7 @@ export default function AdminDashboardPage() {
       value: counts.REJECTED,
       icon: XCircle,
       to: '/admin/organisations?status=REJECTED',
-      accentClass: 'bg-red-50 text-[#B91C1C]',
+      accentClass: 'bg-red-50 text-[#A6192E]',
     },
   ];
 
@@ -128,10 +128,10 @@ export default function AdminDashboardPage() {
       {/* Welcome Banner */}
       <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-[#B91C1C] px-3 py-0.5 text-xs font-semibold text-white">
+          <span className="inline-block rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
             Administrator Workspace
           </span>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35]">
             Welcome back, {user?.name || 'Administrator'}
           </h1>
           <p className="text-sm text-gray-700">
@@ -170,7 +170,7 @@ export default function AdminDashboardPage() {
           {/* Header actions for overview counts */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-[#1F2937]">
+              <h2 className="text-lg font-semibold text-[#202B35]">
                 Organisation Verification Summary
               </h2>
               <p className="text-xs text-gray-600">
@@ -189,11 +189,11 @@ export default function AdminDashboardPage() {
               const Icon = stat.icon;
               return (
                 <Link key={stat.label} to={stat.to} className="group block">
-                  <Card className="h-full transition-colors group-hover:border-[#B91C1C]/40">
+                  <Card className="h-full transition-colors group-hover:border-[#A6192E]/40">
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <p className="text-xs font-medium text-gray-600">{stat.label}</p>
-                        <p className="text-3xl font-bold text-[#1F2937]">{stat.value}</p>
+                        <p className="text-3xl font-bold text-[#202B35]">{stat.value}</p>
                       </div>
                       <span
                         className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${stat.accentClass}`}
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                     </div>
-                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#B91C1C]">
+                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#A6192E]">
                       View list
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </p>
@@ -215,7 +215,7 @@ export default function AdminDashboardPage() {
           <Card className="space-y-4">
             <div className="flex flex-col justify-between gap-3 border-b border-gray-100 pb-4 sm:flex-row sm:items-center">
               <div className="space-y-1">
-                <h2 className="text-lg font-semibold text-[#1F2937]">
+                <h2 className="text-lg font-semibold text-[#202B35]">
                   Pending Verification Queue
                 </h2>
                 <p className="text-xs text-gray-600">
@@ -254,7 +254,7 @@ export default function AdminDashboardPage() {
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-semibold text-[#1F2937]">
+                          <p className="text-sm font-semibold text-[#202B35]">
                             {org.organisationName}
                           </p>
                           <span

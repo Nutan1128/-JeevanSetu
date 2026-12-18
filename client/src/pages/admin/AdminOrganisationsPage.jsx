@@ -215,7 +215,7 @@ export default function AdminOrganisationsPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-bold text-[#202B35]">
             Organisation Management
           </h1>
           <p className="mt-1 text-sm text-gray-600">
@@ -240,10 +240,10 @@ export default function AdminOrganisationsPage() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleStatusFilterChange(statusOption)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] ${
                   isSelected
-                    ? 'bg-[#B91C1C] text-white'
-                    : 'bg-gray-100 text-[#1F2937] hover:bg-[#FFF1F2] hover:text-[#B91C1C]'
+                    ? 'bg-[#A6192E] text-white'
+                    : 'bg-gray-100 text-[#202B35] hover:bg-[#FFF5F3] hover:text-[#A6192E]'
                 }`}
               >
                 {filterLabels[statusOption]}
@@ -253,8 +253,8 @@ export default function AdminOrganisationsPage() {
         </div>
 
         <p className="px-2 text-xs text-gray-600">
-          Showing <span className="font-semibold text-[#1F2937]">{organisations.length}</span> of{' '}
-          <span className="font-semibold text-[#1F2937]">{pagination.total}</span> total records
+          Showing <span className="font-semibold text-[#202B35]">{organisations.length}</span> of{' '}
+          <span className="font-semibold text-[#202B35]">{pagination.total}</span> total records
         </p>
       </Card>
 
@@ -328,7 +328,7 @@ export default function AdminOrganisationsPage() {
                   return (
                     <tr key={org._id} className="hover:bg-gray-50/70">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-[#1F2937]">{org.organisationName}</p>
+                        <p className="font-semibold text-[#202B35]">{org.organisationName}</p>
                         {org.user?.name ? (
                           <p className="text-xs text-gray-500">Account: {org.user.name}</p>
                         ) : null}
@@ -374,7 +374,7 @@ export default function AdminOrganisationsPage() {
                 <div key={org._id} className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-[#1F2937]">{org.organisationName}</p>
+                      <p className="font-semibold text-[#202B35]">{org.organisationName}</p>
                       <p className="text-xs text-gray-600">
                         {typeMeta?.label} • {org.locality}, {org.city}
                       </p>
@@ -450,7 +450,7 @@ export default function AdminOrganisationsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2
                     id="review-organisation-title"
-                    className="text-lg font-bold text-[#1F2937]"
+                    className="text-lg font-bold text-[#202B35]"
                   >
                     {selectedOrg.organisationName}
                   </h2>
@@ -477,10 +477,10 @@ export default function AdminOrganisationsPage() {
               </button>
             </div>
 
-            <div className="space-y-5 px-6 py-5 text-sm text-[#1F2937]">
+            <div className="space-y-5 px-6 py-5 text-sm text-[#202B35]">
               {/* Status Explanation */}
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-xs text-gray-700">
-                <p className="font-semibold text-[#1F2937]">
+                <p className="font-semibold text-[#202B35]">
                   Current Listing Status:{' '}
                   {ORG_STATUS_EXPLANATIONS[selectedOrg.verificationStatus]?.title ||
                     selectedOrg.verificationStatus}
@@ -507,7 +507,7 @@ export default function AdminOrganisationsPage() {
                     Location & Address
                   </h3>
                   <p className="flex items-start gap-2 text-xs text-gray-700">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A6192E]" aria-hidden="true" />
                     <span>
                       {selectedOrg.locality}, {selectedOrg.city}
                       {selectedOrg.address ? (
@@ -522,18 +522,18 @@ export default function AdminOrganisationsPage() {
                     Official Contact Details
                   </h3>
                   <p className="flex items-center gap-2 text-xs text-gray-700">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#A6192E]" aria-hidden="true" />
                     <span>{selectedOrg.contactEmail || 'Not provided'}</span>
                   </p>
                   <p className="flex items-center gap-2 text-xs text-gray-700">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#B91C1C]" aria-hidden="true" />
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#A6192E]" aria-hidden="true" />
                     <span>{selectedOrg.contactPhone || 'Not provided'}</span>
                   </p>
                   <p className="flex items-center gap-2 pt-1 text-xs text-gray-600">
                     <Lock className="h-3.5 w-3.5 shrink-0 text-gray-500" aria-hidden="true" />
                     <span>
                       Directory contact publication:{' '}
-                      <strong className="text-[#1F2937]">
+                      <strong className="text-[#202B35]">
                         {selectedOrg.publishContact ? 'Enabled (consented)' : 'Disabled (hidden)'}
                       </strong>
                     </span>
@@ -558,7 +558,7 @@ export default function AdminOrganisationsPage() {
                     </span>
                     <span>
                       Account:{' '}
-                      <strong className="text-[#1F2937]">
+                      <strong className="text-[#202B35]">
                         {selectedOrg.user.isActive ? 'Active' : 'Inactive'}
                       </strong>
                     </span>
@@ -591,8 +591,8 @@ export default function AdminOrganisationsPage() {
 
               {/* Confirmation Prompt or Verification Action Controls */}
               {pendingAction ? (
-                <div className="space-y-3 rounded-xl border border-[#B91C1C]/30 bg-[#FFF1F2] p-4">
-                  <p className="text-sm font-semibold text-[#1F2937]">
+                <div className="space-y-3 rounded-xl border border-[#A6192E]/30 bg-[#FFF5F3] p-4">
+                  <p className="text-sm font-semibold text-[#202B35]">
                     Confirm status change to {pendingAction}?
                   </p>
                   <p className="text-xs text-gray-700">

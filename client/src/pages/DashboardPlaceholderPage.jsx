@@ -17,7 +17,7 @@ export default function DashboardPlaceholderPage({ roleTitle }) {
       <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B91C1C] px-3 py-0.5 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Verified Role: {user?.role}
             </span>
@@ -25,12 +25,12 @@ export default function DashboardPlaceholderPage({ roleTitle }) {
               Development Placeholder
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-bold text-[#202B35]">
             Welcome, {user?.name || 'User'}
           </h1>
           <p className="text-sm text-gray-700">
             You are signed in to the{' '}
-            <strong className="font-semibold text-[#1F2937]">
+            <strong className="font-semibold text-[#202B35]">
               {roleTitle} Dashboard
             </strong>
             {user?.city ? ` (${user.city})` : ''}.
@@ -52,9 +52,9 @@ export default function DashboardPlaceholderPage({ roleTitle }) {
       </Card>
 
       <Card className="space-y-3">
-        <div className="flex items-center gap-2.5 text-[#B91C1C]">
+        <div className="flex items-center gap-2.5 text-[#A6192E]">
           <LayoutDashboard className="h-5 w-5" aria-hidden="true" />
-          <h2 className="text-base font-semibold text-[#1F2937]">
+          <h2 className="text-base font-semibold text-[#202B35]">
             Workspace Status
           </h2>
         </div>
@@ -64,15 +64,15 @@ export default function DashboardPlaceholderPage({ roleTitle }) {
         <dl className="grid gap-3 pt-2 text-xs text-gray-600 sm:grid-cols-3">
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
             <dt className="font-medium text-gray-500">Registered Email</dt>
-            <dd className="mt-1 font-semibold text-[#1F2937]">{user?.email}</dd>
+            <dd className="mt-1 font-semibold text-[#202B35]">{user?.email}</dd>
           </div>
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
             <dt className="font-medium text-gray-500">Authenticated Role</dt>
-            <dd className="mt-1 font-semibold text-[#B91C1C]">{user?.role}</dd>
+            <dd className="mt-1 font-semibold text-[#A6192E]">{user?.role}</dd>
           </div>
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
             <dt className="font-medium text-gray-500">Account Status</dt>
-            <dd className="mt-1 font-semibold text-[#1F2937]">
+            <dd className="mt-1 font-semibold text-[#202B35]">
               {user?.isActive ? 'Active' : 'Inactive'}
             </dd>
           </div>

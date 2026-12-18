@@ -15,10 +15,10 @@ export default function LoadingSpinner({
     <div
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center justify-center gap-2.5 text-sm text-[#1F2937] ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 text-sm text-[#202B35] ${className}`}
     >
       <Loader2
-        className={`animate-spin text-[#B91C1C] ${sizeClasses[size] || sizeClasses.md}`}
+        className={`animate-spin text-[#A6192E] ${sizeClasses[size] || sizeClasses.md}`}
         aria-hidden="true"
       />
       {label && <span>{label}</span>}

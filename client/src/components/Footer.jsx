@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Droplet, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { useAuth } from '../hooks/useAuth';
 import { getDashboardPathForRole } from '../utils/auth';
 
@@ -10,36 +11,27 @@ export default function Footer() {
   const dashboardPath = user ? getDashboardPathForRole(user.role) : '/login';
 
   return (
-    <footer className="border-t border-gray-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div className="space-y-3">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B91C1C] text-white">
-                <Droplet className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-base font-bold tracking-tight text-[#1F2937]">
-                Jeevan<span className="text-[#B91C1C]">Setu</span>
-              </span>
-            </Link>
+    <footer className="border-t border-gray-200/90 bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="space-y-3.5 md:col-span-4">
+            <BrandLogo to="/" size="sm" showSubtitle />
             <p className="text-sm leading-relaxed text-gray-600">
               Connecting patients, voluntary donors, hospitals, NGOs, and blood
-              banks through locality-based discovery and consent-first coordination.
+              banks through locality-based discovery and consent-first privacy
+              controls.
             </p>
           </div>
 
-          <div className="space-y-2.5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <div className="space-y-3 md:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">
               Platform Navigation
             </h2>
-            <ul className="space-y-2 text-sm text-[#1F2937]">
+            <ul className="space-y-2.5 text-sm font-medium text-[#202B35]">
               <li>
                 <Link
                   to="/"
-                  className="hover:text-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                  className="transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
                 >
                   Home
                 </Link>
@@ -47,7 +39,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/organisations"
-                  className="hover:text-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                  className="transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
                 >
                   Organisation Directory
                 </Link>
@@ -56,7 +48,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to={dashboardPath}
-                    className="hover:text-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                    className="transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
                   >
                     My Dashboard
                   </Link>
@@ -66,7 +58,7 @@ export default function Footer() {
                   <li>
                     <Link
                       to="/login"
-                      className="hover:text-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                      className="transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
                     >
                       Sign In
                     </Link>
@@ -74,7 +66,7 @@ export default function Footer() {
                   <li>
                     <Link
                       to="/register"
-                      className="hover:text-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                      className="transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
                     >
                       Create Account
                     </Link>
@@ -84,26 +76,30 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2] p-4">
-            <div className="flex items-start gap-3">
-              <ShieldAlert
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C]"
-                aria-hidden="true"
-              />
-              <p className="text-xs leading-relaxed text-[#1F2937]">
-                <strong className="font-semibold text-[#B91C1C]">
-                  Coordination Platform Notice:
-                </strong>{' '}
-                JeevanSetu is for coordination purposes only. It is not a medical
-                service and does not replace emergency medical care, authorised
-                blood banks, or clinical blood compatibility and donor eligibility
-                testing.
-              </p>
+          <div className="md:col-span-5">
+            <div className="rounded-2xl border border-[#A6192E]/18 bg-[#FFF5F3] p-5">
+              <div className="flex items-start gap-3">
+                <ShieldAlert
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#A6192E]"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1 text-xs leading-relaxed text-[#202B35]">
+                  <p className="font-bold text-[#A6192E]">
+                    Coordination Platform Notice
+                  </p>
+                  <p className="text-gray-700">
+                    JeevanSetu is for coordination purposes only. It is not a
+                    medical service and does not replace emergency medical care,
+                    authorised blood banks, or clinical blood compatibility and
+                    donor eligibility testing.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-gray-100 pt-6 text-xs text-gray-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-100 pt-6 text-xs text-gray-500 sm:flex-row">
           <p>&copy; {currentYear} JeevanSetu. All rights reserved.</p>
           <p>Privacy-first blood donation &amp; emergency coordination.</p>
         </div>

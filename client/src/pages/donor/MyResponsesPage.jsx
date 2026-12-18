@@ -166,7 +166,7 @@ export default function MyResponsesPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#1F2937]">My Responses</h1>
+          <h1 className="text-2xl font-bold text-[#202B35]">My Responses</h1>
           <p className="mt-1 text-sm text-gray-600">
             Review blood requests you have responded to, manage phone-sharing consent, or withdraw interest.
           </p>
@@ -180,9 +180,9 @@ export default function MyResponsesPage() {
         </Link>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-4 text-xs leading-relaxed text-[#1F2937] sm:text-sm">
+      <div className="flex items-start gap-3 rounded-xl border border-[#A6192E]/20 bg-[#FFF5F3]/70 p-4 text-xs leading-relaxed text-[#202B35] sm:text-sm">
         <ShieldAlert
-          className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C]"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[#A6192E]"
           aria-hidden="true"
         />
         <p>{disclaimer}</p>
@@ -228,11 +228,11 @@ export default function MyResponsesPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
             <p>
               Showing{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {responses.length}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {pagination.total}
               </span>{' '}
               response{pagination.total === 1 ? '' : 's'}
@@ -256,7 +256,7 @@ export default function MyResponsesPage() {
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         {req && (
-                          <span className="rounded-lg bg-[#FFF1F2] px-2.5 py-1 text-sm font-bold text-[#B91C1C]">
+                          <span className="rounded-lg bg-[#FFF5F3] px-2.5 py-1 text-sm font-bold text-[#A6192E]">
                             {req.bloodGroup} • {req.unitsRequired} unit
                             {req.unitsRequired === 1 ? '' : 's'}
                           </span>
@@ -298,14 +298,14 @@ export default function MyResponsesPage() {
                         )}
                       </div>
 
-                      <h2 className="text-base font-semibold text-[#1F2937]">
+                      <h2 className="text-base font-semibold text-[#202B35]">
                         {req ? req.hospitalName : 'Blood Request Unavailable'}
                       </h2>
 
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-gray-600">
                         {req && (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                            <MapPin className="h-3.5 w-3.5 text-[#A6192E]" aria-hidden="true" />
                             {req.locality}, {req.city}
                           </span>
                         )}
@@ -390,15 +390,15 @@ export default function MyResponsesPage() {
                         <div
                           role="alertdialog"
                           aria-labelledby={`withdraw-dialog-${resp._id}`}
-                          className="space-y-2.5 rounded-xl border border-[#B91C1C]/30 bg-[#FFF1F2] p-3.5"
+                          className="space-y-2.5 rounded-xl border border-[#A6192E]/30 bg-[#FFF5F3] p-3.5"
                         >
                           <h3
                             id={`withdraw-dialog-${resp._id}`}
-                            className="text-xs font-semibold text-[#B91C1C]"
+                            className="text-xs font-semibold text-[#A6192E]"
                           >
                             Confirm Response Withdrawal
                           </h3>
-                          <p className="text-xs text-[#1F2937]">
+                          <p className="text-xs text-[#202B35]">
                             This marks your response as WITHDRAWN, hides your phone number from the request owner, and cannot be reopened.
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -444,7 +444,7 @@ export default function MyResponsesPage() {
                 Previous
               </Button>
 
-              <span className="text-sm font-medium text-[#1F2937]">
+              <span className="text-sm font-medium text-[#202B35]">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
 

@@ -134,26 +134,27 @@ export default function OrganisationsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-3 py-1 text-xs font-semibold text-[#B91C1C]">
-          <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Public Coordination Directory
-        </span>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937] sm:text-3xl">
-          Approved Organisation Directory
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-gray-600 sm:text-base">
-          Browse hospitals, blood banks, and NGOs whose listings have been
-          reviewed by a JeevanSetu administrator. Search by city, locality, or
-          organisation type without signing in.
-        </p>
-      </div>
+      {/* Header Section */}
+      <div className="rounded-3xl border border-gray-200/90 bg-white p-6 shadow-xs sm:p-8">
+        <div className="space-y-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF5F3] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#A6192E]">
+            <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Public Coordination Directory
+          </span>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35] sm:text-3xl">
+            Approved Organisation Directory
+          </h1>
+          <p className="max-w-3xl text-sm leading-relaxed text-gray-600 sm:text-base">
+            Browse hospitals, blood banks, and NGOs whose listings have been
+            reviewed by a JeevanSetu administrator. Search by city, locality, or
+            organisation type without signing in.
+          </p>
+        </div>
 
-      {/* Filter Bar */}
-      <Card padding="p-5">
+        {/* Filter Bar */}
         <form
           onSubmit={handleSearchSubmit}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
+          className="mt-6 grid gap-4 border-t border-gray-100 pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
         >
           <Input
             label="City"
@@ -182,7 +183,7 @@ export default function OrganisationsPage() {
           <div className="w-full space-y-1.5">
             <label
               htmlFor="filter-organisation-type"
-              className="block text-sm font-medium text-[#1F2937]"
+              className="block text-sm font-medium text-[#202B35]"
             >
               Organisation Type
             </label>
@@ -196,7 +197,7 @@ export default function OrganisationsPage() {
                   organisationType: e.target.value,
                 }))
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] transition-colors focus:border-[#B91C1C] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30"
+              className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-[#202B35] transition-colors focus:border-[#A6192E] focus:outline-none focus:ring-2 focus:ring-[#A6192E]/25"
             >
               <option value="">All Types</option>
               {ORGANISATION_TYPES.map((typeOption) => (
@@ -229,12 +230,12 @@ export default function OrganisationsPage() {
             </Button>
           </div>
         </form>
-      </Card>
+      </div>
 
       {/* Disclaimer Banner */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#B91C1C]/20 bg-[#FFF1F2]/70 p-4 text-xs leading-relaxed text-[#1F2937] sm:text-sm">
+      <div className="flex items-start gap-3 rounded-2xl border border-[#A6192E]/18 bg-[#FFF5F3] p-4 text-xs leading-relaxed text-[#202B35] sm:text-sm">
         <ShieldAlert
-          className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C]"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[#A6192E]"
           aria-hidden="true"
         />
         <p>{disclaimer}</p>
@@ -279,16 +280,16 @@ export default function OrganisationsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
             <p>
               Showing{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {organisations.length}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-[#1F2937]">
+              <span className="font-semibold text-[#202B35]">
                 {pagination.total}
               </span>{' '}
               approved organisation{pagination.total === 1 ? '' : 's'}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs font-medium text-gray-500">
               Page {pagination.page} of {pagination.totalPages}
             </p>
           </div>
@@ -314,7 +315,7 @@ export default function OrganisationsPage() {
                 Previous
               </Button>
 
-              <span className="text-sm font-medium text-[#1F2937]">
+              <span className="text-sm font-semibold text-[#202B35]">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
 

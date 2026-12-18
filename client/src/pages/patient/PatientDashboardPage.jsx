@@ -99,10 +99,10 @@ export default function PatientDashboardPage() {
       {/* Header Banner */}
       <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-[#B91C1C] px-3 py-0.5 text-xs font-semibold text-white">
+          <span className="inline-block rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
             Patient / Requester Workspace
           </span>
-          <h1 className="text-2xl font-bold text-[#1F2937]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35]">
             Welcome back, {user?.name || 'Patient'}
           </h1>
           <p className="text-sm text-gray-700">
@@ -136,7 +136,7 @@ export default function PatientDashboardPage() {
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                 Total Requests
               </p>
-              <p className="mt-2 text-3xl font-bold text-[#1F2937]">
+              <p className="mt-2 text-3xl font-bold text-[#202B35]">
                 {totalRequests}
               </p>
               <p className="mt-1 text-xs text-gray-500">
@@ -199,9 +199,9 @@ export default function PatientDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[#B91C1C]">
+            <div className="flex items-center gap-2 text-[#A6192E]">
               <Search className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-[#1F2937]">
+              <h2 className="text-base font-semibold text-[#202B35]">
                 Find Potential Donors
               </h2>
             </div>
@@ -221,9 +221,9 @@ export default function PatientDashboardPage() {
 
         <Card className="flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[#B91C1C]">
+            <div className="flex items-center gap-2 text-[#A6192E]">
               <Building2 className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-[#1F2937]">
+              <h2 className="text-base font-semibold text-[#202B35]">
                 Approved Organisation Directory
               </h2>
             </div>
@@ -247,14 +247,14 @@ export default function PatientDashboardPage() {
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-[#B91C1C]" aria-hidden="true" />
-              <h2 className="text-lg font-semibold text-[#1F2937]">
+              <ClipboardList className="h-5 w-5 text-[#A6192E]" aria-hidden="true" />
+              <h2 className="text-lg font-semibold text-[#202B35]">
                 My Recent Blood Requests
               </h2>
             </div>
             <Link
               to="/patient/requests"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#B91C1C] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#A6192E] hover:underline"
             >
               View all requests
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -283,10 +283,10 @@ export default function PatientDashboardPage() {
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#FFF1F2] px-2.5 py-0.5 text-xs font-bold text-[#B91C1C]">
+                        <span className="rounded-md bg-[#FFF5F3] px-2.5 py-0.5 text-xs font-bold text-[#A6192E]">
                           {reqItem.bloodGroup}
                         </span>
-                        <span className="text-sm font-semibold text-[#1F2937]">
+                        <span className="text-sm font-semibold text-[#202B35]">
                           {reqItem.patientName} — {reqItem.unitsRequired} unit
                           {reqItem.unitsRequired === 1 ? '' : 's'}
                         </span>
@@ -312,7 +312,7 @@ export default function PatientDashboardPage() {
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600">
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+                          <MapPin className="h-3.5 w-3.5 text-[#A6192E]" aria-hidden="true" />
                           {reqItem.hospitalName} ({reqItem.locality}, {reqItem.city})
                         </span>
                         <span className="inline-flex items-center gap-1">

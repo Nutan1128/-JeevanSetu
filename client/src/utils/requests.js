@@ -7,7 +7,7 @@ export const URGENCY_OPTIONS = Object.freeze([
 export const URGENCY_BADGE_MAP = Object.freeze({
   STANDARD: 'border-gray-200 bg-gray-100 text-gray-700',
   URGENT: 'border-amber-200 bg-amber-50 text-amber-800',
-  CRITICAL: 'border-[#DC2626]/30 bg-[#FFF1F2] text-[#B91C1C]',
+  CRITICAL: 'border-[#D32F3A]/30 bg-[#FFF5F3] text-[#A6192E]',
 });
 
 export const REQUEST_STATUS_BADGE_MAP = Object.freeze({

@@ -1,4 +1,6 @@
+const mongoose = require('mongoose');
 const DonorProfile = require('../models/DonorProfile');
+const DonorResponse = require('../models/DonorResponse');
 const User = require('../models/User');
 const { ROLES } = require('../constants/roles');
 const { BLOOD_GROUPS } = require('../constants/bloodGroups');
@@ -7,6 +9,9 @@ const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 const MAX_FILTER_LENGTH = 80;
+
+const isValidObjectId = (id) =>
+  mongoose.isValidObjectId(id) && /^[0-9a-fA-F]{24}$/.test(String(id));
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -299,9 +304,94 @@ const searchDonors = async (req, res, next) => {
   }
 };
 
+/**
+ * GET /api/donors/responses
+ * Retrieve paginated responses submitted by the authenticated DONOR user.
+ * Supports optional requestId filter and populates only safe request coordination fields.
+ */
+const getMyResponses = async (req, res, next) => {
+  try {
+    const { requestId } = req.query;
+
+    if (requestId !== undefined && requestId !== '' && !isValidObjectId(requestId)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid requestId filter',
+      });
+    }
+
+    const parsedPage = parseInt(req.query.page, 10);
+    const parsedLimit = parseInt(req.query.limit, 10);
+
+    const page = Number.isNaN(parsedPage) || parsedPage < 1 ? DEFAULT_PAGE : parsedPage;
+    const limit = Math.min(
+      MAX_LIMIT,
+      Number.isNaN(parsedLimit) || parsedLimit < 1 ? DEFAULT_LIMIT : parsedLimit
+    );
+    const skip = (page - 1) * limit;
+
+    const filter = { donor: req.user._id };
+    if (requestId) {
+      filter.request = requestId;
+    }
+
+    const safeRequestFields =
+      '_id bloodGroup unitsRequired hospitalName city locality requiredBy urgency status createdAt';
+
+    const [rawResponses, total] = await Promise.all([
+      DonorResponse.find(filter)
+        .populate('request', safeRequestFields)
+        .sort({ createdAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      DonorResponse.countDocuments(filter),
+    ]);
+
+    const responses = rawResponses.map((resp) => ({
+      _id: resp._id,
+      status: resp.status,
+      message: resp.message || null,
+      shareContact: Boolean(resp.shareContact),
+      createdAt: resp.createdAt,
+      updatedAt: resp.updatedAt,
+      request: resp.request
+        ? {
+            _id: resp.request._id,
+            bloodGroup: resp.request.bloodGroup,
+            unitsRequired: resp.request.unitsRequired,
+            hospitalName: resp.request.hospitalName,
+            city: resp.request.city,
+            locality: resp.request.locality,
+            requiredBy: resp.request.requiredBy,
+            urgency: resp.request.urgency,
+            status: resp.request.status,
+            createdAt: resp.request.createdAt,
+          }
+        : null,
+    }));
+
+    return res.status(200).json({
+      success: true,
+      disclaimer:
+        'Donor responses reflect coordination interest only and do not confirm donation or clinical eligibility.',
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit) || 1,
+      },
+      responses,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createOrUpdateProfile,
   getMyProfile,
   updateAvailability,
   searchDonors,
+  getMyResponses,
 };

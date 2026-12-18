@@ -215,6 +215,42 @@ All errors return JSON in this structure (`stack` is included only when `NODE_EN
 ```
 - **Errors:** `400` (invalid `bloodGroup` or overly long filter), `401`.
 
+### `GET /api/donors/responses`
+- **Auth:** Required | **Role:** `DONOR`
+- **Query Params:** `requestId` (optional MongoDB ObjectId to fetch the donor's response for one request), `page` (default `1`), `limit` (default `10`, max `50`).
+- **Privacy:** Queries only responses where `donor === req.user._id`. Populates only safe request coordination fields (`_id`, `bloodGroup`, `unitsRequired`, `hospitalName`, `city`, `locality`, `requiredBy`, `urgency`, `status`, `createdAt`) — never `patientName`, `additionalNotes`, or `requester`.
+- **Success (`200`):**
+```json
+{
+  "success": true,
+  "disclaimer": "Donor responses reflect coordination interest only and do not confirm donation or clinical eligibility.",
+  "pagination": { "page": 1, "limit": 10, "total": 1, "totalPages": 1 },
+  "responses": [
+    {
+      "_id": "6762...",
+      "status": "INTERESTED",
+      "message": "Available this afternoon",
+      "shareContact": false,
+      "createdAt": "2026-12-18T08:00:00.000Z",
+      "updatedAt": "2026-12-18T08:00:00.000Z",
+      "request": {
+        "_id": "6762...",
+        "bloodGroup": "O+",
+        "unitsRequired": 2,
+        "hospitalName": "Sahyadri Hospital",
+        "city": "Pune",
+        "locality": "Kothrud",
+        "requiredBy": "2026-12-20T10:00:00.000Z",
+        "urgency": "URGENT",
+        "status": "PENDING",
+        "createdAt": "2026-12-18T07:45:00.000Z"
+      }
+    }
+  ]
+}
+```
+- **Errors:** `400` (invalid `requestId`), `401`, `403` (non-donor).
+
 ---
 
 ## 4. Blood Requests & Donor Responses (`/api/requests`)

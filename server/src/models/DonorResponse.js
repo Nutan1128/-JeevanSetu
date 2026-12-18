@@ -24,6 +24,10 @@ const donorResponseSchema = new mongoose.Schema(
       },
       default: DONOR_RESPONSE_STATUS.INTERESTED,
     },
+    shareContact: {
+      type: Boolean,
+      default: false,
+    },
     message: {
       type: String,
       trim: true,

@@ -59,6 +59,10 @@ const organisationSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    publishContact: {
+      type: Boolean,
+      default: false,
+    },
     verificationStatus: {
       type: String,
       enum: {

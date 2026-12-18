@@ -1,9 +1,12 @@
 const DonorProfile = require('../models/DonorProfile');
+const User = require('../models/User');
+const { ROLES } = require('../constants/roles');
 const { BLOOD_GROUPS } = require('../constants/bloodGroups');
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
+const MAX_FILTER_LENGTH = 80;
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -56,6 +59,24 @@ const createOrUpdateProfile = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: 'Invalid lastDonationDate',
+      });
+    }
+
+    if (
+      (preferredCity !== undefined && typeof preferredCity !== 'string') ||
+      (preferredLocality !== undefined && typeof preferredLocality !== 'string') ||
+      (notes !== undefined && typeof notes !== 'string')
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'preferredCity, preferredLocality, and notes must be strings',
+      });
+    }
+
+    if (typeof notes === 'string' && notes.trim().length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: 'notes cannot exceed 500 characters',
       });
     }
 
@@ -194,6 +215,20 @@ const searchDonors = async (req, res, next) => {
       });
     }
 
+    if (city && String(city).length > MAX_FILTER_LENGTH) {
+      return res.status(400).json({
+        success: false,
+        message: 'city filter exceeds maximum allowed length',
+      });
+    }
+
+    if (locality && String(locality).length > MAX_FILTER_LENGTH) {
+      return res.status(400).json({
+        success: false,
+        message: 'locality filter exceeds maximum allowed length',
+      });
+    }
+
     const parsedPage = parseInt(req.query.page, 10);
     const parsedLimit = parseInt(req.query.limit, 10);
 
@@ -204,9 +239,15 @@ const searchDonors = async (req, res, next) => {
     );
     const skip = (page - 1) * limit;
 
+    const activeDonorUserIds = await User.find({
+      role: ROLES.DONOR,
+      isActive: true,
+      _id: { $ne: req.user._id },
+    }).distinct('_id');
+
     const filter = {
       isAvailable: true,
-      user: { $ne: req.user._id },
+      user: { $in: activeDonorUserIds },
     };
 
     if (bloodGroup) {

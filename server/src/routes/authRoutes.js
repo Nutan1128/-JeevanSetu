@@ -1,9 +1,21 @@
 const express = require('express');
+const { rateLimit } = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
 const { register, login, getMe } = require('../controllers/authController');
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 50,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many authentication attempts. Please try again later.',
+  },
+});
 
 const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
@@ -52,8 +64,8 @@ const loginValidation = [
   body('password').notEmpty().withMessage('Password is required'),
 ];
 
-router.post('/register', registerValidation, handleValidationErrors, register);
-router.post('/login', loginValidation, handleValidationErrors, login);
+router.post('/register', authLimiter, registerValidation, handleValidationErrors, register);
+router.post('/login', authLimiter, loginValidation, handleValidationErrors, login);
 router.get('/me', protect, getMe);
 
 module.exports = router;

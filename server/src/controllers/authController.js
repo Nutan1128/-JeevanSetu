@@ -57,13 +57,14 @@ const register = async (req, res, next) => {
       address,
       contactEmail,
       contactPhone,
+      publishContact,
     } = req.body;
 
-    if (!name || !String(name).trim()) {
+    if (typeof name !== 'string' || !name.trim()) {
       return res.status(400).json({ success: false, message: 'Name is required' });
     }
 
-    if (!email || !EMAIL_REGEX.test(String(email).trim())) {
+    if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
       return res.status(400).json({
         success: false,
         message: 'Please provide a valid email address',
@@ -77,8 +78,15 @@ const register = async (req, res, next) => {
       });
     }
 
-    if (!role) {
+    if (typeof role !== 'string' || !role.trim()) {
       return res.status(400).json({ success: false, message: 'Role is required' });
+    }
+
+    if (publishContact !== undefined && typeof publishContact !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        message: 'publishContact must be a boolean (true or false)',
+      });
     }
 
     const normalizedRole = String(role).trim().toUpperCase();
@@ -162,6 +170,7 @@ const register = async (req, res, next) => {
         address: address ? String(address).trim() : undefined,
         contactEmail: contactEmail ? String(contactEmail).trim().toLowerCase() : undefined,
         contactPhone: contactPhone ? String(contactPhone).trim() : undefined,
+        publishContact: publishContact === true,
       });
     }
 

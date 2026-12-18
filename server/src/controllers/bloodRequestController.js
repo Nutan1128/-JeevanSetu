@@ -14,9 +14,23 @@ const URGENCY_LEVELS = Object.freeze(['STANDARD', 'URGENT', 'CRITICAL']);
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
+const MAX_FILTER_LENGTH = 80;
 
 const COORDINATION_DISCLAIMER =
   'Donor matching is for coordination purposes only. Blood compatibility, donor eligibility and availability must be confirmed by an authorised blood bank or qualified healthcare professional.';
+
+const formatPublicRequest = (reqDoc) => ({
+  _id: reqDoc._id,
+  bloodGroup: reqDoc.bloodGroup,
+  unitsRequired: reqDoc.unitsRequired,
+  hospitalName: reqDoc.hospitalName,
+  city: reqDoc.city,
+  locality: reqDoc.locality,
+  requiredBy: reqDoc.requiredBy,
+  urgency: reqDoc.urgency,
+  status: reqDoc.status,
+  createdAt: reqDoc.createdAt,
+});
 
 const isValidObjectId = (id) =>
   mongoose.isValidObjectId(id) && /^[0-9a-fA-F]{24}$/.test(String(id));
@@ -64,17 +78,17 @@ const createBloodRequest = async (req, res, next) => {
     }
 
     if (
-      !patientName ||
-      !String(patientName).trim() ||
+      typeof patientName !== 'string' ||
+      !patientName.trim() ||
       !bloodGroup ||
       unitsRequired === undefined ||
       unitsRequired === null ||
-      !hospitalName ||
-      !String(hospitalName).trim() ||
-      !city ||
-      !String(city).trim() ||
-      !locality ||
-      !String(locality).trim() ||
+      typeof hospitalName !== 'string' ||
+      !hospitalName.trim() ||
+      typeof city !== 'string' ||
+      !city.trim() ||
+      typeof locality !== 'string' ||
+      !locality.trim() ||
       !requiredBy
     ) {
       return res.status(400).json({
@@ -238,8 +252,25 @@ const getPendingRequests = async (req, res, next) => {
       }
     }
 
+    if (city && String(city).length > MAX_FILTER_LENGTH) {
+      return res.status(400).json({
+        success: false,
+        message: 'city filter exceeds maximum allowed length',
+      });
+    }
+
+    if (locality && String(locality).length > MAX_FILTER_LENGTH) {
+      return res.status(400).json({
+        success: false,
+        message: 'locality filter exceeds maximum allowed length',
+      });
+    }
+
     const { page, limit, skip } = parsePagination(req.query);
-    const filter = { status: REQUEST_STATUS.PENDING };
+    const filter = {
+      status: REQUEST_STATUS.PENDING,
+      requiredBy: { $gt: new Date() },
+    };
 
     if (bloodGroup) {
       filter.bloodGroup = bloodGroup;
@@ -257,12 +288,12 @@ const getPendingRequests = async (req, res, next) => {
       filter.urgency = normalizedUrgency;
     }
 
-    const safeProjection =
-      '_id requester patientName bloodGroup unitsRequired hospitalName city locality requiredBy urgency status additionalNotes createdAt updatedAt';
+    const safePublicProjection =
+      '_id bloodGroup unitsRequired hospitalName city locality requiredBy urgency status createdAt';
 
     const [requests, total] = await Promise.all([
       BloodRequest.find(filter)
-        .select(safeProjection)
+        .select(safePublicProjection)
         .sort({ requiredBy: 1, createdAt: -1 })
         .skip(skip)
         .limit(limit)
@@ -279,7 +310,7 @@ const getPendingRequests = async (req, res, next) => {
         total,
         totalPages: Math.ceil(total / limit) || 1,
       },
-      requests,
+      requests: requests.map(formatPublicRequest),
     });
   } catch (error) {
     return next(error);
@@ -314,10 +345,14 @@ const getBloodRequestById = async (req, res, next) => {
       });
     }
 
+    const isOwnerOrAdmin =
+      String(request.requester) === String(req.user._id) ||
+      req.user.role === ROLES.ADMIN;
+
     return res.status(200).json({
       success: true,
       disclaimer: COORDINATION_DISCLAIMER,
-      request,
+      request: isOwnerOrAdmin ? request : formatPublicRequest(request),
     });
   } catch (error) {
     return next(error);
@@ -403,7 +438,7 @@ const updateRequestStatus = async (req, res, next) => {
 const respondToRequest = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { donor, donorId, message } = req.body;
+    const { donor, donorId, message, shareContact } = req.body;
 
     if (!isValidObjectId(id)) {
       return res.status(400).json({
@@ -420,10 +455,24 @@ const respondToRequest = async (req, res, next) => {
       });
     }
 
+    if (shareContact !== undefined && typeof shareContact !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        message: 'shareContact must be a boolean (true or false)',
+      });
+    }
+
     if (message !== undefined && typeof message !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'message must be a string',
+      });
+    }
+
+    if (message !== undefined && message.trim().length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: 'message cannot exceed 500 characters',
       });
     }
 
@@ -439,6 +488,13 @@ const respondToRequest = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: 'You can only respond to PENDING blood requests',
+      });
+    }
+
+    if (bloodRequest.requiredBy.getTime() <= Date.now()) {
+      return res.status(400).json({
+        success: false,
+        message: 'This blood request has expired',
       });
     }
 
@@ -468,6 +524,7 @@ const respondToRequest = async (req, res, next) => {
       request: bloodRequest._id,
       donor: req.user._id,
       status: DONOR_RESPONSE_STATUS.INTERESTED,
+      shareContact: shareContact === true,
       ...(message !== undefined ? { message: message.trim() } : {}),
     });
 
@@ -495,7 +552,7 @@ const respondToRequest = async (req, res, next) => {
 const withdrawResponse = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { responseId, donor, donorId } = req.body || {};
+    const { responseId, donor, donorId, shareContact, status } = req.body || {};
 
     if (!isValidObjectId(id)) {
       return res.status(400).json({
@@ -548,6 +605,42 @@ const withdrawResponse = async (req, res, next) => {
       });
     }
 
+    // Allow toggling or revoking contact-sharing consent without withdrawing interest
+    if (shareContact !== undefined && status === undefined) {
+      if (typeof shareContact !== 'boolean') {
+        return res.status(400).json({
+          success: false,
+          message: 'shareContact must be a boolean (true or false)',
+        });
+      }
+
+      if (existingResponse.status === DONOR_RESPONSE_STATUS.WITHDRAWN) {
+        return res.status(400).json({
+          success: false,
+          message: 'Cannot update contact consent on a withdrawn response',
+        });
+      }
+
+      existingResponse.shareContact = shareContact;
+      await existingResponse.save();
+
+      return res.status(200).json({
+        success: true,
+        message: 'Contact sharing preference updated successfully',
+        response: existingResponse,
+      });
+    }
+
+    if (
+      status !== undefined &&
+      String(status).trim().toUpperCase() !== DONOR_RESPONSE_STATUS.WITHDRAWN
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Only WITHDRAWN status transition is supported',
+      });
+    }
+
     if (existingResponse.status === DONOR_RESPONSE_STATUS.WITHDRAWN) {
       return res.status(400).json({
         success: false,
@@ -556,6 +649,7 @@ const withdrawResponse = async (req, res, next) => {
     }
 
     existingResponse.status = DONOR_RESPONSE_STATUS.WITHDRAWN;
+    existingResponse.shareContact = false;
     await existingResponse.save();
 
     return res.status(200).json({
@@ -606,7 +700,7 @@ const getRequestResponses = async (req, res, next) => {
     }
 
     const rawResponses = await DonorResponse.find({ request: id })
-      .populate('donor', 'name')
+      .populate('donor', 'name phone')
       .sort({ createdAt: -1 })
       .lean();
 
@@ -627,10 +721,16 @@ const getRequestResponses = async (req, res, next) => {
     const responses = rawResponses.map((resp) => {
       const donorId = resp.donor?._id ? String(resp.donor._id) : null;
       const profile = donorId ? profileByUserId.get(donorId) : null;
+      const canSharePhone =
+        isOwner &&
+        resp.status === DONOR_RESPONSE_STATUS.INTERESTED &&
+        resp.shareContact === true &&
+        Boolean(resp.donor?.phone);
 
       return {
         _id: resp._id,
         status: resp.status,
+        shareContact: Boolean(resp.shareContact),
         message: resp.message || null,
         respondedAt: resp.createdAt,
         updatedAt: resp.updatedAt,
@@ -639,6 +739,7 @@ const getRequestResponses = async (req, res, next) => {
           bloodGroup: profile?.bloodGroup || null,
           preferredCity: profile?.preferredCity || null,
           preferredLocality: profile?.preferredLocality || null,
+          ...(canSharePhone ? { phone: resp.donor.phone } : {}),
         },
       };
     });

@@ -585,22 +585,41 @@ const main = async () => {
       assert.strictEqual(saved.additionalNotes, 'Direct additionalNotes value');
     });
 
-    await runTest('27. GET /api/requests returns the saved additionalNotes', async () => {
+    await runTest('27. GET /api/requests hides patientName and additionalNotes from general browsing', async () => {
       const res = await reqJson(`/api/requests?bloodGroup=${encodeURIComponent('B+')}&city=Pune`, {
         headers: { Authorization: `Bearer ${d1Token}` },
       });
       assert.strictEqual(res.status, 200);
       const saved = res.body.requests.find((r) => r._id === notesCanonicalReqId);
       assert(saved);
-      assert.strictEqual(saved.additionalNotes, 'Direct additionalNotes value');
+      assert(!('patientName' in saved));
+      assert(!('additionalNotes' in saved));
+      assert(!('requester' in saved));
+      assert.strictEqual(saved.hospitalName, 'Jehangir Hospital');
     });
 
-    await runTest('28. GET /api/requests/:id returns the saved additionalNotes', async () => {
-      const res = await reqJson(`/api/requests/${notesCanonicalReqId}`, {
+    await runTest('28. GET /api/requests/:id hides private fields from unrelated users and shows them to owner/ADMIN', async () => {
+      const donorView = await reqJson(`/api/requests/${notesCanonicalReqId}`, {
         headers: { Authorization: `Bearer ${d1Token}` },
       });
-      assert.strictEqual(res.status, 200);
-      assert.strictEqual(res.body.request.additionalNotes, 'Direct additionalNotes value');
+      assert.strictEqual(donorView.status, 200);
+      assert(!('patientName' in donorView.body.request));
+      assert(!('additionalNotes' in donorView.body.request));
+      assert(!('requester' in donorView.body.request));
+
+      const ownerView = await reqJson(`/api/requests/${notesCanonicalReqId}`, {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(ownerView.status, 200);
+      assert.strictEqual(ownerView.body.request.patientName, 'Canonical Notes Patient');
+      assert.strictEqual(ownerView.body.request.additionalNotes, 'Direct additionalNotes value');
+
+      const adminView = await reqJson(`/api/requests/${notesCanonicalReqId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.strictEqual(adminView.status, 200);
+      assert.strictEqual(adminView.body.request.patientName, 'Canonical Notes Patient');
+      assert.strictEqual(adminView.body.request.additionalNotes, 'Direct additionalNotes value');
     });
 
     await runTest('29. Numeric additionalNotes is rejected with HTTP 400', async () => {
@@ -677,6 +696,146 @@ const main = async () => {
       assert.strictEqual(res.body.request.additionalNotes, exact500);
       assert.strictEqual(res.body.request.additionalNotes.length, 500);
       createdRequestIds.push(res.body.request._id);
+    });
+
+    await runTest('33. Donor contact sharing disabled by default and non-boolean rejected', async () => {
+      const badConsent = await reqJson(`/api/requests/${req2Id}/respond`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ message: 'Testing invalid consent', shareContact: 'yes' }),
+      });
+      assert.strictEqual(badConsent.status, 400);
+
+      const defaultResp = await reqJson(`/api/requests/${req2Id}/respond`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ message: 'Default no phone sharing' }),
+      });
+      assert.strictEqual(defaultResp.status, 201);
+      assert.strictEqual(defaultResp.body.response.shareContact, false);
+
+      const ownerView = await reqJson(`/api/requests/${req2Id}/responses`, {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(ownerView.status, 200);
+      const item = ownerView.body.responses[0];
+      assert.strictEqual(item.shareContact, false);
+      assert(!('phone' in item.donor));
+      assert(!('email' in item.donor));
+      assert(!('password' in item.donor));
+    });
+
+    await runTest('34. Explicit donor contact consent shares phone only with request owner', async () => {
+      const consentRes = await reqJson(`/api/requests/${notesCanonicalReqId}/respond`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ message: 'Happy to coordinate by phone', shareContact: true }),
+      });
+      assert.strictEqual(consentRes.status, 201);
+      assert.strictEqual(consentRes.body.response.shareContact, true);
+
+      const ownerView = await reqJson(`/api/requests/${notesCanonicalReqId}/responses`, {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(ownerView.status, 200);
+      assert.strictEqual(ownerView.body.responses[0].donor.phone, '9800033333');
+      assert(!('email' in ownerView.body.responses[0].donor));
+      assert(!('password' in ownerView.body.responses[0].donor));
+
+      // Unauthorized patient cannot access shared contacts
+      const unauthView = await reqJson(`/api/requests/${notesCanonicalReqId}/responses`, {
+        headers: { Authorization: `Bearer ${p2Token}` },
+      });
+      assert.strictEqual(unauthView.status, 403);
+
+      // General donor search never exposes phone
+      const donorSearch = await reqJson(
+        `/api/donors/matches?bloodGroup=${encodeURIComponent('O+')}&city=Pune`,
+        { headers: { Authorization: `Bearer ${p1Token}` } }
+      );
+      assert.strictEqual(donorSearch.status, 200);
+      for (const m of donorSearch.body.matches) {
+        assert(!('phone' in m));
+        assert(!('email' in m));
+      }
+    });
+
+    await runTest('35. Revoking contact consent hides phone while keeping INTERESTED status', async () => {
+      const revokeRes = await reqJson(`/api/requests/${notesCanonicalReqId}/respond`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ shareContact: false }),
+      });
+      assert.strictEqual(revokeRes.status, 200);
+      assert.strictEqual(revokeRes.body.response.status, 'INTERESTED');
+      assert.strictEqual(revokeRes.body.response.shareContact, false);
+
+      const ownerView = await reqJson(`/api/requests/${notesCanonicalReqId}/responses`, {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(ownerView.status, 200);
+      assert(!('phone' in ownerView.body.responses[0].donor));
+    });
+
+    await runTest('36. Withdrawing a consented response revokes consent and hides phone', async () => {
+      const reConsent = await reqJson(`/api/requests/${notesCanonicalReqId}/respond`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ shareContact: true }),
+      });
+      assert.strictEqual(reConsent.status, 200);
+
+      const withdraw = await reqJson(`/api/requests/${notesCanonicalReqId}/respond`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${d1Token}` },
+      });
+      assert.strictEqual(withdraw.status, 200);
+      assert.strictEqual(withdraw.body.response.status, 'WITHDRAWN');
+      assert.strictEqual(withdraw.body.response.shareContact, false);
+
+      const ownerView = await reqJson(`/api/requests/${notesCanonicalReqId}/responses`, {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(ownerView.status, 200);
+      assert(!('phone' in ownerView.body.responses[0].donor));
+    });
+
+    await runTest('37. Expired PENDING requests are excluded from browsing and cannot be responded to', async () => {
+      const expCreate = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Expired Check',
+          bloodGroup: 'A-',
+          unitsRequired: 1,
+          hospitalName: 'City Hospital',
+          city: 'Pune',
+          locality: 'Kothrud',
+          requiredBy: futureDate,
+        }),
+      });
+      assert.strictEqual(expCreate.status, 201);
+      const expId = expCreate.body.request._id;
+      createdRequestIds.push(expId);
+
+      // Simulate time passing past requiredBy
+      await BloodRequest.updateOne(
+        { _id: expId },
+        { requiredBy: new Date(Date.now() - 60 * 60 * 1000) }
+      );
+
+      const browse = await reqJson(`/api/requests?bloodGroup=${encodeURIComponent('A-')}&city=Pune`, {
+        headers: { Authorization: `Bearer ${d1Token}` },
+      });
+      assert.strictEqual(browse.status, 200);
+      assert(!browse.body.requests.some((r) => r._id === expId));
+
+      const respondExpired = await reqJson(`/api/requests/${expId}/respond`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${d1Token}` },
+        body: JSON.stringify({ message: 'Late response' }),
+      });
+      assert.strictEqual(respondExpired.status, 400);
     });
 
     const passedCount = results.filter((r) => r.passed).length;

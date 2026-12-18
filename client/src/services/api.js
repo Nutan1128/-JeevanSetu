@@ -2,7 +2,8 @@ import axios from 'axios';
 import { TOKEN_STORAGE_KEY } from '../utils/auth';
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -24,6 +25,13 @@ const isInternalApiRequest = (config) => {
     return true;
   }
   if (/^https?:\/\//i.test(url) || url.startsWith('//')) {
+    if (API_BASE_URL.startsWith('/')) {
+      return (
+        typeof window !== 'undefined' &&
+        Boolean(window.location?.origin) &&
+        url.startsWith(`${window.location.origin}${API_BASE_URL}`)
+      );
+    }
     return url.startsWith(API_BASE_URL);
   }
   return true;

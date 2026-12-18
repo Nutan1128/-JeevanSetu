@@ -8,7 +8,6 @@ import {
   Eye,
   Info,
   RefreshCw,
-  ShieldAlert,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
@@ -54,7 +53,7 @@ export default function AdminDashboardPage() {
       getAdminOrganisations({
         status: 'PENDING',
         page: 1,
-        limit: 5,
+        limit: 8,
         signal: controller.signal,
       }),
     ])
@@ -98,66 +97,64 @@ export default function AdminDashboardPage() {
       value: counts.total,
       icon: Building2,
       to: '/admin/organisations',
-      accentClass: 'bg-gray-100 text-[#202B35]',
+      accentClass: 'text-[#202B35] bg-gray-100',
     },
     {
       label: 'Pending Reviews',
       value: counts.PENDING,
       icon: Clock,
       to: '/admin/organisations?status=PENDING',
-      accentClass: 'bg-amber-50 text-amber-800',
+      accentClass: 'text-amber-800 bg-amber-50',
     },
     {
       label: 'Approved',
       value: counts.APPROVED,
       icon: CheckCircle2,
       to: '/admin/organisations?status=APPROVED',
-      accentClass: 'bg-emerald-50 text-emerald-800',
+      accentClass: 'text-emerald-800 bg-emerald-50',
     },
     {
       label: 'Rejected',
       value: counts.REJECTED,
       icon: XCircle,
       to: '/admin/organisations?status=REJECTED',
-      accentClass: 'bg-red-50 text-[#A6192E]',
+      accentClass: 'text-[#A6192E] bg-[#FFF5F3]',
     },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Welcome Banner */}
-      <Card highlight className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-[#A6192E] px-3 py-0.5 text-xs font-semibold text-white">
+    <div className="space-y-5">
+      {/* Compact Administrative Header */}
+      <div className="flex flex-col justify-between gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#A6192E]">
             Administrator Workspace
-          </span>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#202B35]">
-            Welcome back, {user?.name || 'Administrator'}
+          </p>
+          <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-[#202B35] sm:text-2xl">
+            Directory Verification Queue
           </h1>
-          <p className="text-sm text-gray-700">
-            Review hospital, blood bank, and NGO listings before they appear in the public JeevanSetu Organisation Directory.
+          <p className="mt-0.5 text-xs text-gray-600">
+            Signed in as {user?.name || 'Administrator'} — manage listing approvals and status transitions.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5 shrink-0">
-          <Link to="/admin/organisations?status=PENDING">
-            <Button size="lg">
-              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-              Review Pending
-            </Button>
-          </Link>
+        <div className="flex flex-wrap gap-2 shrink-0">
+          <Button variant="secondary" size="sm" onClick={handleRefresh}>
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            Refresh
+          </Button>
           <Link to="/admin/organisations">
-            <Button variant="outline" size="lg">
-              <Building2 className="h-4 w-4" aria-hidden="true" />
+            <Button size="sm">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
               All Organisations
             </Button>
           </Link>
         </div>
-      </Card>
+      </div>
 
       {isLoading ? (
         <Card className="flex min-h-[220px] items-center justify-center">
-          <LoadingSpinner size="lg" label="Loading organisation metrics and review queue..." />
+          <LoadingSpinner size="lg" label="Loading organisation counts and review queue..." />
         </Card>
       ) : errorMessage ? (
         <ErrorMessage
@@ -167,138 +164,183 @@ export default function AdminDashboardPage() {
         />
       ) : (
         <>
-          {/* Header actions for overview counts */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-semibold text-[#202B35]">
-                Organisation Verification Summary
-              </h2>
-              <p className="text-xs text-gray-600">
-                Counts reflect current database totals across all verification statuses.
-              </p>
-            </div>
-            <Button variant="secondary" size="sm" onClick={handleRefresh}>
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              Refresh
-            </Button>
-          </div>
-
-          {/* Summary Count Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Compact 4-Count Administration Strip */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {statCards.map((stat) => {
               const Icon = stat.icon;
               return (
                 <Link key={stat.label} to={stat.to} className="group block">
-                  <Card className="h-full transition-colors group-hover:border-[#A6192E]/40">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <p className="text-xs font-medium text-gray-600">{stat.label}</p>
-                        <p className="text-3xl font-bold text-[#202B35]">{stat.value}</p>
+                  <Card padding="p-4" className="h-full transition-colors group-hover:border-[#A6192E]/40">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-medium text-gray-500">{stat.label}</p>
+                        <p className="mt-1 text-2xl font-extrabold text-[#202B35]">{stat.value}</p>
                       </div>
                       <span
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${stat.accentClass}`}
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${stat.accentClass}`}
                       >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
-                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#A6192E]">
-                      View list
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </p>
                   </Card>
                 </Link>
               );
             })}
           </div>
 
-          {/* Pending Review Queue Preview */}
-          <Card className="space-y-4">
-            <div className="flex flex-col justify-between gap-3 border-b border-gray-100 pb-4 sm:flex-row sm:items-center">
-              <div className="space-y-1">
-                <h2 className="text-lg font-semibold text-[#202B35]">
-                  Pending Verification Queue
+          {/* Information-Dense Pending Verification Queue */}
+          <Card padding="p-0" className="overflow-hidden">
+            <div className="flex flex-col justify-between gap-3 border-b border-gray-200 bg-gray-50/70 px-5 py-3.5 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-sm font-bold text-[#202B35]">
+                  Pending Verification Queue ({counts.PENDING})
                 </h2>
                 <p className="text-xs text-gray-600">
-                  Organisations awaiting administrator listing review ({counts.PENDING} pending).
+                  Review details and approve or reject organisations directly from the management view.
                 </p>
               </div>
-              <Link to="/admin/organisations?status=PENDING">
-                <Button variant="outline" size="sm">
-                  Open Review Queue
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Button>
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/admin/organisations?status=PENDING">
+                  <Button variant="outline" size="sm">
+                    Open Full Queue
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {pendingPreview.length === 0 ? (
-              <EmptyState
-                icon={ShieldCheck}
-                title="No pending organisation reviews"
-                description="All submitted organisation profiles have been reviewed. Check the full directory management view to inspect approved or rejected listings."
-                action={
-                  <Link to="/admin/organisations">
-                    <Button variant="outline" size="sm">
-                      Manage All Organisations
-                    </Button>
-                  </Link>
-                }
-              />
-            ) : (
-              <div className="divide-y divide-gray-100">
-                {pendingPreview.map((org) => {
-                  const typeMeta = getOrganisationTypeMeta(org.organisationType);
-                  return (
-                    <div
-                      key={org._id}
-                      className="flex flex-col justify-between gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-semibold text-[#202B35]">
-                            {org.organisationName}
-                          </p>
-                          <span
-                            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                              ORG_STATUS_BADGE_MAP[org.verificationStatus] || ''
-                            }`}
-                          >
-                            {org.verificationStatus}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600">
-                          {typeMeta?.label} • {org.locality}, {org.city}
-                          {org.createdAt ? ` • Submitted ${formatDateTime(org.createdAt)}` : ''}
-                        </p>
-                      </div>
-
-                      <Link
-                        to={`/admin/organisations?status=PENDING&review=${org._id}`}
-                        className="shrink-0"
-                      >
-                        <Button variant="secondary" size="sm">
-                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                          Review
-                        </Button>
-                      </Link>
-                    </div>
-                  );
-                })}
+              <div className="p-6">
+                <EmptyState
+                  icon={ShieldCheck}
+                  title="No pending organisation reviews"
+                  description="All submitted organisation profiles have been reviewed. Use the directory filters to audit approved or rejected listings."
+                  action={
+                    <Link to="/admin/organisations">
+                      <Button variant="outline" size="sm">
+                        Manage All Organisations
+                      </Button>
+                    </Link>
+                  }
+                />
               </div>
+            ) : (
+              <>
+                {/* Desktop Compact Triage Table */}
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead className="border-b border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-gray-500">
+                      <tr>
+                        <th className="px-5 py-3">Organisation</th>
+                        <th className="px-5 py-3">Type</th>
+                        <th className="px-5 py-3">Location</th>
+                        <th className="px-5 py-3">Submitted</th>
+                        <th className="px-5 py-3">Status</th>
+                        <th className="px-5 py-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100">
+                      {pendingPreview.map((org) => {
+                        const typeMeta = getOrganisationTypeMeta(org.organisationType);
+                        return (
+                          <tr key={org._id} className="hover:bg-[#FAFAF7]">
+                            <td className="px-5 py-3">
+                              <p className="font-semibold text-[#202B35]">
+                                {org.organisationName}
+                              </p>
+                              {org.user?.name ? (
+                                <p className="text-xs text-gray-500">Rep: {org.user.name}</p>
+                              ) : null}
+                            </td>
+                            <td className="px-5 py-3 text-xs font-medium text-gray-700">
+                              {typeMeta?.label}
+                            </td>
+                            <td className="px-5 py-3 text-xs text-gray-700">
+                              {org.locality}, {org.city}
+                            </td>
+                            <td className="px-5 py-3 text-xs text-gray-500">
+                              {org.createdAt ? formatDateTime(org.createdAt) : '—'}
+                            </td>
+                            <td className="px-5 py-3">
+                              <span
+                                className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                                  ORG_STATUS_BADGE_MAP[org.verificationStatus] || ''
+                                }`}
+                              >
+                                {org.verificationStatus}
+                              </span>
+                            </td>
+                            <td className="px-5 py-3 text-right">
+                              <Link to={`/admin/organisations?status=PENDING&review=${org._id}`}>
+                                <Button variant="secondary" size="sm">
+                                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                                  Review
+                                </Button>
+                              </Link>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Mobile List */}
+                <div className="divide-y divide-gray-100 md:hidden">
+                  {pendingPreview.map((org) => {
+                    const typeMeta = getOrganisationTypeMeta(org.organisationType);
+                    return (
+                      <div key={org._id} className="flex items-center justify-between gap-3 p-4">
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="truncate text-sm font-semibold text-[#202B35]">
+                              {org.organisationName}
+                            </p>
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                                ORG_STATUS_BADGE_MAP[org.verificationStatus] || ''
+                              }`}
+                            >
+                              {org.verificationStatus}
+                            </span>
+                          </div>
+                          <p className="text-xs text-gray-600">
+                            {typeMeta?.label} • {org.locality}, {org.city}
+                          </p>
+                        </div>
+                        <Link
+                          to={`/admin/organisations?status=PENDING&review=${org._id}`}
+                          className="shrink-0"
+                        >
+                          <Button variant="secondary" size="sm">
+                            Review
+                          </Button>
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
             )}
           </Card>
 
-          {/* Governance Notice */}
-          <Card className="border-amber-200 bg-amber-50/70">
-            <div className="flex items-start gap-3 text-xs leading-relaxed text-amber-950">
+          {/* Compact Scope & Audit Shortcuts */}
+          <div className="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-              <div className="space-y-1">
-                <p className="font-semibold">Listing Review Scope</p>
-                <p>
-                  Administrator approval controls directory visibility within JeevanSetu and verifies submitted profile details for coordination purposes only. It does not certify medical accreditation, government licensing, or clinical blood bank compliance.
-                </p>
-              </div>
+              <p>
+                <strong>Review Scope:</strong> Approval controls directory visibility only and does not verify clinical accreditation or government licensing.
+              </p>
             </div>
-          </Card>
+            <div className="flex shrink-0 flex-wrap gap-3 font-semibold text-[#A6192E]">
+              <Link to="/admin/organisations?status=APPROVED" className="hover:underline">
+                Audit Approved ({counts.APPROVED})
+              </Link>
+              <Link to="/admin/organisations?status=REJECTED" className="hover:underline">
+                Audit Rejected ({counts.REJECTED})
+              </Link>
+            </div>
+          </div>
         </>
       )}
     </div>

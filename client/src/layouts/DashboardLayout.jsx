@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Building2,
   ClipboardList,
@@ -11,7 +11,6 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
-  User,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -92,7 +91,7 @@ export default function DashboardLayout({ children }) {
               currentStatusParam?.toUpperCase() === targetStatus?.toUpperCase();
           }
 
-          return `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] ${
+          return `flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] ${
             active
               ? 'bg-[#FFF5F3] text-[#A6192E] shadow-2xs ring-1 ring-[#A6192E]/15'
               : 'text-[#202B35] hover:bg-gray-100/80 hover:text-[#A6192E]'
@@ -107,17 +106,17 @@ export default function DashboardLayout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF7] text-[#202B35]">
-      {/* Top Bar */}
+      {/* Compact Top Bar */}
       <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="dashboard-mobile-nav"
               aria-label={mobileMenuOpen ? 'Close workspace menu' : 'Open workspace menu'}
-              className="inline-flex items-center justify-center rounded-xl border border-gray-200 p-2 text-[#202B35] hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] lg:hidden"
+              className="inline-flex items-center justify-center rounded-lg border border-gray-200 p-1.5 text-[#202B35] hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -126,28 +125,23 @@ export default function DashboardLayout({ children }) {
               )}
             </button>
 
-            <BrandLogo to="/" showSubtitle />
+            <BrandLogo to="/" size="sm" />
           </div>
 
           <div className="flex items-center gap-3">
-            {user && (
-              <div className="hidden items-center gap-2 rounded-full border border-[#A6192E]/15 bg-[#FFF5F3] px-3 py-1 text-xs sm:inline-flex">
-                <User className="h-3.5 w-3.5 text-[#A6192E]" aria-hidden="true" />
-                <span className="max-w-[160px] truncate font-semibold text-[#202B35]">
-                  {user.name}
-                </span>
-                <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#A6192E]">
-                  {user.role}
-                </span>
-              </div>
-            )}
+            <Link
+              to="/"
+              className="text-xs font-semibold text-gray-600 transition-colors hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
+            >
+              Public Home
+            </Link>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-[#202B35] transition-colors hover:border-[#A6192E]/40 hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#202B35] transition-colors hover:border-[#A6192E]/40 hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E] lg:hidden"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Logout</span>
             </button>
           </div>
@@ -158,13 +152,15 @@ export default function DashboardLayout({ children }) {
           <nav
             id="dashboard-mobile-nav"
             aria-label="Mobile workspace navigation"
-            className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden"
+            className="border-t border-gray-200 bg-white px-4 py-3.5 lg:hidden"
           >
             {user && (
-              <div className="mb-3 rounded-xl border border-[#A6192E]/15 bg-[#FFF5F3] p-3 text-xs">
-                <p className="font-bold text-[#202B35]">{user.name}</p>
-                <p className="truncate text-gray-600">{user.email}</p>
-                <span className="mt-1.5 inline-block rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-[#A6192E]">
+              <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-[#FAFAF7] px-3 py-2.5 text-xs">
+                <div className="min-w-0">
+                  <p className="truncate font-bold text-[#202B35]">{user.name}</p>
+                  <p className="truncate text-gray-600">{user.email}</p>
+                </div>
+                <span className="shrink-0 rounded-md bg-[#FFF5F3] px-2 py-0.5 text-[10px] font-bold text-[#A6192E]">
                   {user.role}
                 </span>
               </div>
@@ -179,24 +175,21 @@ export default function DashboardLayout({ children }) {
       </header>
 
       {/* Main Workspace Shell */}
-      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        {/* Desktop Sidebar */}
-        <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-22 space-y-5 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-5 sm:px-6 lg:px-8">
+        {/* Compact Desktop Sidebar (248px) */}
+        <aside className="hidden w-[248px] shrink-0 lg:block">
+          <div className="sticky top-19 space-y-4 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-xs">
             {user && (
-              <div className="space-y-1 rounded-xl border border-[#A6192E]/15 bg-[#FFF5F3] p-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#A6192E]">
-                  Signed In Account
-                </p>
-                <p className="truncate text-sm font-bold text-[#202B35]">
-                  {user.name}
-                </p>
-                <p className="truncate text-xs text-gray-600">{user.email}</p>
-                <div className="pt-1">
-                  <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#A6192E]">
+              <div className="space-y-1 border-b border-gray-100 pb-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="truncate text-sm font-bold text-[#202B35]">
+                    {user.name}
+                  </p>
+                  <span className="shrink-0 rounded-md bg-[#FFF5F3] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#A6192E]">
                     {user.role}
                   </span>
                 </div>
+                <p className="truncate text-xs text-gray-500">{user.email}</p>
               </div>
             )}
 
@@ -204,11 +197,11 @@ export default function DashboardLayout({ children }) {
               {navItems.map((item) => renderNavLink(item))}
             </nav>
 
-            <div className="border-t border-gray-100 pt-3">
+            <div className="border-t border-gray-100 pt-2.5">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-[#FFF5F3] hover:text-[#A6192E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6192E]"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>Sign Out</span>

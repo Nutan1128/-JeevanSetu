@@ -65,3 +65,44 @@ export const getVerifiedOrganisationById = async (id, { signal } = {}) => {
     disclaimer: response.data?.disclaimer || '',
   };
 };
+
+/**
+ * Retrieve the authenticated ORGANISATION user's own profile via GET /api/organisations/profile.
+ * Returns null organisation if no profile has been created yet (404).
+ */
+export const getMyOrganisationProfile = async ({ signal } = {}) => {
+  try {
+    const response = await api.get('/organisations/profile', { signal });
+    const organisation = response.data?.organisation || null;
+    return {
+      organisation,
+      verificationStatus:
+        response.data?.verificationStatus ||
+        organisation?.verificationStatus ||
+        null,
+    };
+  } catch (error) {
+    if (error?.response?.status === 404) {
+      return {
+        organisation: null,
+        verificationStatus: null,
+      };
+    }
+    throw error;
+  }
+};
+
+/**
+ * Create or update the authenticated ORGANISATION user's own profile via POST /api/organisations/profile.
+ * Never sends verificationStatus or user ownership fields.
+ */
+export const saveMyOrganisationProfile = async (payload) => {
+  const response = await api.post('/organisations/profile', payload);
+  const organisation = response.data?.organisation || null;
+  return {
+    organisation,
+    verificationStatus: organisation?.verificationStatus || null,
+    reverificationRequired: Boolean(response.data?.reverificationRequired),
+    message: response.data?.message || 'Organisation profile saved successfully',
+  };
+};

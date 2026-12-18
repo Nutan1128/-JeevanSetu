@@ -9,13 +9,20 @@ import {
 import { getOrganisationTypeMeta } from '../utils/organisations';
 import { Card } from './ui';
 
-export default function OrganisationCard({ organisation }) {
+export default function OrganisationCard({
+  organisation,
+  isPreview = false,
+  isOwnerAccountActive = true,
+}) {
   const typeMeta = getOrganisationTypeMeta(organisation.organisationType);
   const TypeIcon = typeMeta.icon;
 
   const hasPublishedContact =
     organisation.publishContact === true &&
     (organisation.contactEmail || organisation.contactPhone);
+
+  const isPubliclyAccessible =
+    organisation.verificationStatus === 'APPROVED' && isOwnerAccountActive;
 
   return (
     <Card className="flex h-full flex-col justify-between gap-4 transition-shadow hover:shadow-md">
@@ -75,13 +82,19 @@ export default function OrganisationCard({ organisation }) {
       </div>
 
       <div className="border-t border-gray-100 pt-3">
-        <Link
-          to={`/organisations/${organisation._id}`}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#B91C1C]/30 bg-[#FFF1F2] px-4 py-2 text-sm font-medium text-[#B91C1C] transition-colors hover:bg-[#FFE4E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
-        >
-          View Details
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {!isPreview || isPubliclyAccessible ? (
+          <Link
+            to={`/organisations/${organisation._id}`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#B91C1C]/30 bg-[#FFF1F2] px-4 py-2 text-sm font-medium text-[#B91C1C] transition-colors hover:bg-[#FFE4E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+          >
+            {isPreview ? 'View Live Directory Listing' : 'View Details'}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        ) : (
+          <p className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center text-xs font-medium text-gray-600">
+            Private preview — public listing link available only while Approved and Active
+          </p>
+        )}
       </div>
     </Card>
   );

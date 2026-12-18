@@ -6,7 +6,6 @@ import OrganisationsPage from '../pages/OrganisationsPage';
 import OrganisationDetailsPage from '../pages/OrganisationDetailsPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
-import DashboardPlaceholderPage from '../pages/DashboardPlaceholderPage';
 import PatientDashboardPage from '../pages/patient/PatientDashboardPage';
 import CreateBloodRequestPage from '../pages/patient/CreateBloodRequestPage';
 import MyRequestsPage from '../pages/patient/MyRequestsPage';
@@ -17,6 +16,12 @@ import DonorProfilePage from '../pages/donor/DonorProfilePage';
 import BrowseRequestsPage from '../pages/donor/BrowseRequestsPage';
 import DonorRequestDetailsPage from '../pages/donor/DonorRequestDetailsPage';
 import MyResponsesPage from '../pages/donor/MyResponsesPage';
+import OrganisationDashboardPage from '../pages/organisation/OrganisationDashboardPage';
+import OrganisationProfilePage from '../pages/organisation/OrganisationProfilePage';
+import VerificationStatusPage from '../pages/organisation/VerificationStatusPage';
+import OrganisationBrowseRequestsPage from '../pages/organisation/OrganisationBrowseRequestsPage';
+import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
+import AdminOrganisationsPage from '../pages/admin/AdminOrganisationsPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 import RoleRoute from './RoleRoute';
@@ -71,15 +76,25 @@ export default function AppRoutes() {
           <Route element={<RoleRoute allowedRoles={[ROLES.ORGANISATION]} />}>
             <Route
               path="/organisation/dashboard"
-              element={<DashboardPlaceholderPage roleTitle="Organisation" />}
+              element={<OrganisationDashboardPage />}
+            />
+            <Route
+              path="/organisation/profile"
+              element={<OrganisationProfilePage />}
+            />
+            <Route
+              path="/organisation/verification"
+              element={<VerificationStatusPage />}
+            />
+            <Route
+              path="/organisation/requests"
+              element={<OrganisationBrowseRequestsPage />}
             />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={[ROLES.ADMIN]} />}>
-            <Route
-              path="/admin/dashboard"
-              element={<DashboardPlaceholderPage roleTitle="Administrator" />}
-            />
+            <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+            <Route path="/admin/organisations" element={<AdminOrganisationsPage />} />
           </Route>
         </Route>
       </Route>

@@ -11,6 +11,7 @@ import {
   Menu,
   Search,
   ShieldAlert,
+  ShieldCheck,
   User,
   UserCheck,
   X,
@@ -35,11 +36,16 @@ const ROLE_NAV_ITEMS = {
   ],
   [ROLES.ORGANISATION]: [
     { to: '/organisation/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
-    { to: '/organisations', label: 'Organisation Directory', icon: Building2 },
+    { to: '/organisation/profile', label: 'My Organisation', icon: Building2, end: true },
+    { to: '/organisation/verification', label: 'Verification Status', icon: ShieldCheck, end: true },
+    { to: '/organisation/requests', label: 'Browse Blood Requests', icon: Search },
+    { to: '/organisations', label: 'Public Directory', icon: ClipboardList },
   ],
   [ROLES.ADMIN]: [
     { to: '/admin/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
-    { to: '/organisations', label: 'Organisation Directory', icon: Building2 },
+    { to: '/admin/organisations', label: 'Organisations', icon: Building2, exactNoStatus: true },
+    { to: '/admin/organisations?status=PENDING', label: 'Pending Reviews', icon: ShieldAlert },
+    { to: '/organisations', label: 'Public Directory', icon: Search },
   ],
 };
 
@@ -59,6 +65,8 @@ export default function DashboardLayout({ children }) {
 
   const renderNavLink = (item, onItemClick) => {
     const Icon = item.icon;
+    const currentStatusParam = new URLSearchParams(location.search).get('status');
+
     return (
       <NavLink
         key={item.to}
@@ -66,11 +74,23 @@ export default function DashboardLayout({ children }) {
         end={item.end}
         onClick={onItemClick}
         className={({ isActive }) => {
-          const active =
+          let active = isActive;
+
+          if (
             item.exactMatchExcludeNew &&
             location.pathname === '/patient/requests/new'
-              ? false
-              : isActive;
+          ) {
+            active = false;
+          } else if (item.exactNoStatus) {
+            active =
+              location.pathname === '/admin/organisations' &&
+              (!currentStatusParam || currentStatusParam.toUpperCase() === 'ALL');
+          } else if (item.to.includes('?status=')) {
+            const targetStatus = new URLSearchParams(item.to.split('?')[1]).get('status');
+            active =
+              location.pathname === '/admin/organisations' &&
+              currentStatusParam?.toUpperCase() === targetStatus?.toUpperCase();
+          }
 
           return `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${
             active

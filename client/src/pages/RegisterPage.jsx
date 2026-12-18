@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, UserPlus } from 'lucide-react';
 import { Button, Card, ErrorMessage, Input, LoadingSpinner } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
@@ -41,8 +41,17 @@ const INITIAL_FORM = {
 export default function RegisterPage() {
   const { register, authError, clearAuthError } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [formData, setFormData] = useState(INITIAL_FORM);
+  const requestedRole = (searchParams.get('role') || '').toUpperCase();
+  const initialRole = PUBLIC_ROLES.some((item) => item.value === requestedRole)
+    ? requestedRole
+    : ROLES.PATIENT;
+
+  const [formData, setFormData] = useState(() => ({
+    ...INITIAL_FORM,
+    role: initialRole,
+  }));
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});

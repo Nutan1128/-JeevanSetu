@@ -1,10 +1,22 @@
 import { Route, Routes } from 'react-router-dom';
 import PublicLayout from '../layouts/PublicLayout';
+import DashboardLayout from '../layouts/DashboardLayout';
 import HomePage from '../pages/HomePage';
 import OrganisationsPage from '../pages/OrganisationsPage';
+import OrganisationDetailsPage from '../pages/OrganisationDetailsPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import DashboardPlaceholderPage from '../pages/DashboardPlaceholderPage';
+import PatientDashboardPage from '../pages/patient/PatientDashboardPage';
+import CreateBloodRequestPage from '../pages/patient/CreateBloodRequestPage';
+import MyRequestsPage from '../pages/patient/MyRequestsPage';
+import RequestDetailsPage from '../pages/patient/RequestDetailsPage';
+import FindDonorsPage from '../pages/patient/FindDonorsPage';
+import DonorDashboardPage from '../pages/donor/DonorDashboardPage';
+import DonorProfilePage from '../pages/donor/DonorProfilePage';
+import BrowseRequestsPage from '../pages/donor/BrowseRequestsPage';
+import DonorRequestDetailsPage from '../pages/donor/DonorRequestDetailsPage';
+import MyResponsesPage from '../pages/donor/MyResponsesPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 import RoleRoute from './RoleRoute';
@@ -13,32 +25,47 @@ import { ROLES } from '../utils/auth';
 
 export default function AppRoutes() {
   return (
-    <PublicLayout>
-      <Routes>
-        {/* Public routes */}
+    <Routes>
+      {/* Public & guest-only routes */}
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/organisations" element={<OrganisationsPage />} />
+        <Route path="/organisations/:id" element={<OrganisationDetailsPage />} />
 
-        {/* Guest-only routes redirect authenticated users to their dashboard */}
         <Route element={<GuestOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Route>
 
-        {/* Protected role-specific dashboards */}
-        <Route element={<ProtectedRoute />}>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      {/* Protected role-specific workspaces */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
           <Route element={<RoleRoute allowedRoles={[ROLES.PATIENT]} />}>
+            <Route path="/patient/dashboard" element={<PatientDashboardPage />} />
             <Route
-              path="/patient/dashboard"
-              element={<DashboardPlaceholderPage roleTitle="Patient / Requester" />}
+              path="/patient/requests/new"
+              element={<CreateBloodRequestPage />}
             />
+            <Route path="/patient/requests" element={<MyRequestsPage />} />
+            <Route
+              path="/patient/requests/:id"
+              element={<RequestDetailsPage />}
+            />
+            <Route path="/patient/donors" element={<FindDonorsPage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={[ROLES.DONOR]} />}>
+            <Route path="/donor/dashboard" element={<DonorDashboardPage />} />
+            <Route path="/donor/profile" element={<DonorProfilePage />} />
+            <Route path="/donor/requests" element={<BrowseRequestsPage />} />
             <Route
-              path="/donor/dashboard"
-              element={<DashboardPlaceholderPage roleTitle="Blood Donor" />}
+              path="/donor/requests/:id"
+              element={<DonorRequestDetailsPage />}
             />
+            <Route path="/donor/responses" element={<MyResponsesPage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={[ROLES.ORGANISATION]} />}>
@@ -55,9 +82,7 @@ export default function AppRoutes() {
             />
           </Route>
         </Route>
-
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </PublicLayout>
+      </Route>
+    </Routes>
   );
 }

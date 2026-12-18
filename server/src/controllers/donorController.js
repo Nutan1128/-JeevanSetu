@@ -1,0 +1,266 @@
+const DonorProfile = require('../models/DonorProfile');
+const { BLOOD_GROUPS } = require('../constants/bloodGroups');
+
+const DEFAULT_PAGE = 1;
+const DEFAULT_LIMIT = 10;
+const MAX_LIMIT = 50;
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * POST /api/donors/profile
+ * Create or update the authenticated DONOR user's own DonorProfile.
+ */
+const createOrUpdateProfile = async (req, res, next) => {
+  try {
+    const {
+      user,
+      userId,
+      bloodGroup,
+      isAvailable,
+      lastDonationDate,
+      preferredCity,
+      preferredLocality,
+      notes,
+    } = req.body;
+
+    // Reject explicit attempts to target a different user's profile
+    const suppliedUserId = user || userId;
+    if (suppliedUserId && String(suppliedUserId) !== String(req.user._id)) {
+      return res.status(403).json({
+        success: false,
+        message: 'You cannot create or modify another user\'s donor profile',
+      });
+    }
+
+    if (bloodGroup !== undefined && !BLOOD_GROUPS.includes(bloodGroup)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid blood group',
+      });
+    }
+
+    if (isAvailable !== undefined && typeof isAvailable !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        message: 'isAvailable must be a boolean',
+      });
+    }
+
+    if (
+      lastDonationDate !== undefined &&
+      lastDonationDate !== null &&
+      lastDonationDate !== '' &&
+      Number.isNaN(Date.parse(lastDonationDate))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid lastDonationDate',
+      });
+    }
+
+    let profile = await DonorProfile.findOne({ user: req.user._id });
+
+    if (!profile) {
+      if (!bloodGroup) {
+        return res.status(400).json({
+          success: false,
+          message: 'bloodGroup is required when creating a donor profile',
+        });
+      }
+
+      profile = await DonorProfile.create({
+        user: req.user._id,
+        bloodGroup,
+        ...(isAvailable !== undefined ? { isAvailable } : {}),
+        ...(lastDonationDate ? { lastDonationDate } : {}),
+        ...(preferredCity !== undefined ? { preferredCity } : {}),
+        ...(preferredLocality !== undefined ? { preferredLocality } : {}),
+        ...(notes !== undefined ? { notes } : {}),
+      });
+
+      return res.status(201).json({
+        success: true,
+        message: 'Donor profile created successfully',
+        profile,
+      });
+    }
+
+    if (bloodGroup !== undefined) {
+      profile.bloodGroup = bloodGroup;
+    }
+    if (isAvailable !== undefined) {
+      profile.isAvailable = isAvailable;
+    }
+    if (lastDonationDate !== undefined) {
+      profile.lastDonationDate = lastDonationDate || undefined;
+    }
+    if (preferredCity !== undefined) {
+      profile.preferredCity = preferredCity;
+    }
+    if (preferredLocality !== undefined) {
+      profile.preferredLocality = preferredLocality;
+    }
+    if (notes !== undefined) {
+      profile.notes = notes;
+    }
+
+    await profile.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Donor profile updated successfully',
+      profile,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * GET /api/donors/profile
+ * Retrieve the authenticated DONOR user's own profile.
+ */
+const getMyProfile = async (req, res, next) => {
+  try {
+    const profile = await DonorProfile.findOne({ user: req.user._id });
+
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: 'Donor profile not found',
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      profile,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * PATCH /api/donors/availability
+ * Update only the logged-in DONOR user's availability boolean.
+ */
+const updateAvailability = async (req, res, next) => {
+  try {
+    const { isAvailable } = req.body;
+
+    if (typeof isAvailable !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        message: 'isAvailable must be a boolean (true or false)',
+      });
+    }
+
+    const profile = await DonorProfile.findOne({ user: req.user._id });
+
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: 'Donor profile not found',
+      });
+    }
+
+    profile.isAvailable = isAvailable;
+    await profile.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Donor availability updated successfully',
+      profile,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * GET /api/donors/matches
+ * Search available potential donor matches by bloodGroup, city, and locality.
+ * Returns only non-contact coordination fields (no email, phone, password, or address).
+ */
+const searchDonors = async (req, res, next) => {
+  try {
+    const { bloodGroup, city, locality } = req.query;
+
+    if (bloodGroup !== undefined && bloodGroup !== '' && !BLOOD_GROUPS.includes(bloodGroup)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid blood group filter',
+      });
+    }
+
+    const parsedPage = parseInt(req.query.page, 10);
+    const parsedLimit = parseInt(req.query.limit, 10);
+
+    const page = Number.isNaN(parsedPage) || parsedPage < 1 ? DEFAULT_PAGE : parsedPage;
+    const limit = Math.min(
+      MAX_LIMIT,
+      Number.isNaN(parsedLimit) || parsedLimit < 1 ? DEFAULT_LIMIT : parsedLimit
+    );
+    const skip = (page - 1) * limit;
+
+    const filter = {
+      isAvailable: true,
+      user: { $ne: req.user._id },
+    };
+
+    if (bloodGroup) {
+      filter.bloodGroup = bloodGroup;
+    }
+
+    if (city && String(city).trim()) {
+      filter.preferredCity = new RegExp(`^${escapeRegex(String(city).trim())}$`, 'i');
+    }
+
+    if (locality && String(locality).trim()) {
+      filter.preferredLocality = new RegExp(escapeRegex(String(locality).trim()), 'i');
+    }
+
+    const [donors, total] = await Promise.all([
+      DonorProfile.find(filter)
+        .select('_id bloodGroup preferredCity preferredLocality isAvailable')
+        .sort({ updatedAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      DonorProfile.countDocuments(filter),
+    ]);
+
+    const matches = donors.map((donor) => ({
+      donorId: donor._id,
+      bloodGroup: donor.bloodGroup,
+      preferredCity: donor.preferredCity || null,
+      preferredLocality: donor.preferredLocality || null,
+      isAvailable: donor.isAvailable,
+    }));
+
+    return res.status(200).json({
+      success: true,
+      message:
+        'Potential donor matches retrieved. Results reflect self-reported blood group and location only, not medical confirmation of compatibility or availability.',
+      disclaimer:
+        'Potential donor matches are coordination leads only and do not replace clinical compatibility testing or authorised blood banks.',
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit) || 1,
+      },
+      matches,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+module.exports = {
+  createOrUpdateProfile,
+  getMyProfile,
+  updateAvailability,
+  searchDonors,
+};

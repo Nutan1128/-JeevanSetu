@@ -1,0 +1,32 @@
+/**
+ * Lifecycle statuses for blood requests, organisations, and donor responses.
+ */
+const REQUEST_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED',
+});
+
+const ORGANISATION_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+});
+
+const DONOR_RESPONSE_STATUS = Object.freeze({
+  INTERESTED: 'INTERESTED',
+  WITHDRAWN: 'WITHDRAWN',
+});
+
+const REQUEST_STATUS_VALUES = Object.freeze(Object.values(REQUEST_STATUS));
+const ORGANISATION_STATUS_VALUES = Object.freeze(Object.values(ORGANISATION_STATUS));
+const DONOR_RESPONSE_STATUS_VALUES = Object.freeze(Object.values(DONOR_RESPONSE_STATUS));
+
+module.exports = {
+  REQUEST_STATUS,
+  ORGANISATION_STATUS,
+  DONOR_RESPONSE_STATUS,
+  REQUEST_STATUS_VALUES,
+  ORGANISATION_STATUS_VALUES,
+  DONOR_RESPONSE_STATUS_VALUES,
+};

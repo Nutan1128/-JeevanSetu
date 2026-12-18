@@ -125,7 +125,34 @@ const createBloodRequest = async (req, res, next) => {
       });
     }
 
+    if (additionalNotes !== undefined && typeof additionalNotes !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'additionalNotes must be a string',
+      });
+    }
+
+    if (notes !== undefined && typeof notes !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'notes must be a string',
+      });
+    }
+
     const rawNotes = additionalNotes !== undefined ? additionalNotes : notes;
+    let sanitizedNotes;
+    if (rawNotes !== undefined) {
+      const trimmedNotes = rawNotes.trim();
+      if (trimmedNotes.length > 500) {
+        return res.status(400).json({
+          success: false,
+          message: 'additionalNotes cannot exceed 500 characters',
+        });
+      }
+      if (trimmedNotes.length > 0) {
+        sanitizedNotes = trimmedNotes;
+      }
+    }
 
     const bloodRequest = await BloodRequest.create({
       requester: req.user._id,
@@ -138,7 +165,7 @@ const createBloodRequest = async (req, res, next) => {
       requiredBy: parsedDate,
       urgency: normalizedUrgency,
       status: REQUEST_STATUS.PENDING,
-      ...(rawNotes !== undefined ? { additionalNotes: String(rawNotes).trim() } : {}),
+      ...(sanitizedNotes !== undefined ? { additionalNotes: sanitizedNotes } : {}),
     });
 
     return res.status(201).json({

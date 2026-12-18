@@ -512,6 +512,173 @@ const main = async () => {
       }
     });
 
+    let notesCanonicalReqId;
+    await runTest('23. Creating a request using additionalNotes directly', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Canonical Notes Patient',
+          bloodGroup: 'B+',
+          unitsRequired: 1,
+          hospitalName: 'Jehangir Hospital',
+          city: 'Pune',
+          locality: 'Bund Garden',
+          requiredBy: futureDate,
+          additionalNotes: 'Direct additionalNotes value',
+        }),
+      });
+      assert.strictEqual(res.status, 201);
+      assert.strictEqual(res.body.request.additionalNotes, 'Direct additionalNotes value');
+      notesCanonicalReqId = res.body.request._id;
+      createdRequestIds.push(notesCanonicalReqId);
+    });
+
+    await runTest('24. Creating a request using the legacy notes alias', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Legacy Notes Patient',
+          bloodGroup: 'AB+',
+          unitsRequired: 1,
+          hospitalName: 'Ruby Hall Clinic',
+          city: 'Pune',
+          locality: 'Sangamwadi',
+          requiredBy: futureDate,
+          notes: 'Legacy notes alias value',
+        }),
+      });
+      assert.strictEqual(res.status, 201);
+      assert.strictEqual(res.body.request.additionalNotes, 'Legacy notes alias value');
+      createdRequestIds.push(res.body.request._id);
+    });
+
+    await runTest('25. additionalNotes takes precedence when both additionalNotes and notes are provided', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Precedence Patient',
+          bloodGroup: 'O-',
+          unitsRequired: 1,
+          hospitalName: 'KEM Hospital',
+          city: 'Pune',
+          locality: 'Rasta Peth',
+          requiredBy: futureDate,
+          additionalNotes: 'Preferred additionalNotes',
+          notes: 'Ignored alias notes',
+        }),
+      });
+      assert.strictEqual(res.status, 201);
+      assert.strictEqual(res.body.request.additionalNotes, 'Preferred additionalNotes');
+      createdRequestIds.push(res.body.request._id);
+    });
+
+    await runTest('26. GET /api/requests/my returns the saved additionalNotes', async () => {
+      const res = await reqJson('/api/requests/my', {
+        headers: { Authorization: `Bearer ${p1Token}` },
+      });
+      assert.strictEqual(res.status, 200);
+      const saved = res.body.requests.find((r) => r._id === notesCanonicalReqId);
+      assert(saved);
+      assert.strictEqual(saved.additionalNotes, 'Direct additionalNotes value');
+    });
+
+    await runTest('27. GET /api/requests returns the saved additionalNotes', async () => {
+      const res = await reqJson(`/api/requests?bloodGroup=${encodeURIComponent('B+')}&city=Pune`, {
+        headers: { Authorization: `Bearer ${d1Token}` },
+      });
+      assert.strictEqual(res.status, 200);
+      const saved = res.body.requests.find((r) => r._id === notesCanonicalReqId);
+      assert(saved);
+      assert.strictEqual(saved.additionalNotes, 'Direct additionalNotes value');
+    });
+
+    await runTest('28. GET /api/requests/:id returns the saved additionalNotes', async () => {
+      const res = await reqJson(`/api/requests/${notesCanonicalReqId}`, {
+        headers: { Authorization: `Bearer ${d1Token}` },
+      });
+      assert.strictEqual(res.status, 200);
+      assert.strictEqual(res.body.request.additionalNotes, 'Direct additionalNotes value');
+    });
+
+    await runTest('29. Numeric additionalNotes is rejected with HTTP 400', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Numeric Notes',
+          bloodGroup: 'A+',
+          unitsRequired: 1,
+          hospitalName: 'City Hospital',
+          city: 'Pune',
+          locality: 'Kothrud',
+          requiredBy: futureDate,
+          additionalNotes: 12345,
+        }),
+      });
+      assert.strictEqual(res.status, 400);
+    });
+
+    await runTest('30. Object additionalNotes is rejected with HTTP 400', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Object Notes',
+          bloodGroup: 'A+',
+          unitsRequired: 1,
+          hospitalName: 'City Hospital',
+          city: 'Pune',
+          locality: 'Kothrud',
+          requiredBy: futureDate,
+          additionalNotes: { text: 'object not allowed' },
+        }),
+      });
+      assert.strictEqual(res.status, 400);
+    });
+
+    await runTest('31. additionalNotes exceeding 500 characters is rejected with HTTP 400', async () => {
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Long Notes',
+          bloodGroup: 'A+',
+          unitsRequired: 1,
+          hospitalName: 'City Hospital',
+          city: 'Pune',
+          locality: 'Kothrud',
+          requiredBy: futureDate,
+          additionalNotes: 'A'.repeat(501),
+        }),
+      });
+      assert.strictEqual(res.status, 400);
+    });
+
+    await runTest('32. Valid 500-character additionalNotes value is accepted', async () => {
+      const exact500 = 'B'.repeat(500);
+      const res = await reqJson('/api/requests', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${p1Token}` },
+        body: JSON.stringify({
+          patientName: 'Exact 500 Notes',
+          bloodGroup: 'A+',
+          unitsRequired: 1,
+          hospitalName: 'City Hospital',
+          city: 'Pune',
+          locality: 'Kothrud',
+          requiredBy: futureDate,
+          additionalNotes: exact500,
+        }),
+      });
+      assert.strictEqual(res.status, 201);
+      assert.strictEqual(res.body.request.additionalNotes, exact500);
+      assert.strictEqual(res.body.request.additionalNotes.length, 500);
+      createdRequestIds.push(res.body.request._id);
+    });
+
     const passedCount = results.filter((r) => r.passed).length;
     const failedCount = results.length - passedCount;
     console.log(`\nSummary: ${passedCount}/${results.length} passed, ${failedCount} failed`);

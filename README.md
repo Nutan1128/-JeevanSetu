@@ -355,10 +355,6 @@ Administrator review queue displaying status filter tabs (`All Organisations`, `
 
 ## AI Development Experience: Code0
 
-While **Google Antigravity** supported the primary iterative engineering of JeevanSetu, the **Code0 VS Code Extension** (connected to **GitHub Copilot**) was used during the repository-understanding, code-review, and validation-planning phase on the completed codebase.
-
-All five Code0 activities below were performed strictly in **read-only mode**—no source edits, database writes, or production redeployments resulted from them.
-
 ### Activity 1 — Repository Understanding and Architecture Analysis
 I used Code0 to analyze the existing `JeevanSetu` repository structure across `client/` and `server/` modules. Code0 summarized how role-based dashboards, Mongoose models, Express REST endpoints, JWT authentication, and single-service Render deployment fit together. I independently cross-checked the summary against `PROJECT_STATUS.md`, `server/API.md`, and the live deployed dashboards (`Patient`, `Donor`, `Organisation`, and `Admin`). Outcome: gained a clear map of component responsibilities and documented architecture alignment cleanly.
 
